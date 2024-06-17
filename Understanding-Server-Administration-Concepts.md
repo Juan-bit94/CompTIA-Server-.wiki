@@ -32,3 +32,22 @@ There are two types, Linux and Microsoft, and there are significant differences 
 Linux has Red Hat Enterprise Linux (RHEL) for large scale business deployment. Linux is licensed under the General Public License (GPL) and is an open-source OS. This means that the source code is available to anyone to be modified, redistributed, and free to download. 
 
 The Microsoft Windows Server OS is very common and is closely related to the Windows desktop OS. Windows is a closed source OS. That means that the code is not available to be modified or redistributed. Available for purchase from Microsoft or resellers.  
+
+# Troubleshooting Methods 
+It is important to have a methodology for troubleshooting. These are the basic steps in a troubleshooting methodology. 
+
+- Identify the problem.
+- Determine the scope of the problem. 
+- Establish a theory of probable cause/question the obvious.
+- Test the theory to determine the cause
+- Establish a plan of action. 
+- Implement the solution or escalate the issue.
+- Verify full system functionality. 
+- Implement preventive measures
+- Perform a root cause analysis. 
+
+Document findings, actions, and outcomes throughout the process. 
+
+
+
+
