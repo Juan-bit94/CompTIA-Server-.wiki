@@ -48,6 +48,37 @@ It is important to have a methodology for troubleshooting. These are the basic s
 
 Document findings, actions, and outcomes throughout the process. 
 
+# Managing Licenses
+You need to compare open-source and proprietary licenses and investigate license models. A responsibility of a sysadmin is to understand and maximize software licensing. 
 
+A software license is a legal contract that governs the distribution and use of software. They define how many installations the software are allowed or how many concurrent users are allowed to use it. 
+
+There are two types of licensing structures, traditional proprietary software license and the free and open source software (FOSS). Microsoft Windows Server is governed by a proprietary license, and Linux is governed by FOSS license. 
+
+In FOSS model, users are free to use, modify, and re-release software. This means there is not necessarily reliable vendor support or documentation, but its no cost and free to modify. 
+
+In the proprietary model, the source code is hidden and users are not allowed to modify, nor re-release the software. They also come with associated purchase cost be it subscription or volume based. They have more reliable vendor support and documentation. 
+
+# Maintenance and Support Plans
+Just because you have the legal right to use a piece of software or install an OS does not necessarily entitle you to vendor support for the product. Check terms and conditions. 
+
+# Licensing Models
+There are many different license models.
+
+- Subscription: Permits the use of software hosted in the cloud. 
+- Volume licensing: a single license that covers a specified number of installations.
+- Per-instance: One license for each instance of the software installed.
+- Per-concurrent-user: One license for each software instance in use by a user. Less expensive than per seat. 
+- Per-seat license: One license for each potential user of the software.
+- Per-server: Client access licenses (CALs), determines the number of simultaneous connections that clients may make on the server. 
+- Per-socket: License allocated to each processor socket that is enabled on the server's motherboard. 
+- Per-core: Licenses allocated to each processor core that is enabled on the CPU.
+- Site-based: Permits the installation of software within a specified site, building, or organization.
+- Node-locked: Licenses stored on a single node or on a USB dongle, and any number of instances of the software may run on that node. 
+
+Your organization must be able to prove license compliance if it is audited. 
+
+# Version Compatibility
+Licenses may permit users to use a specified software version and any version previous to that one. This is what license backward compatibility can come into play. Licenses that are forward compatible permit the use of the current software version and one or more future releases of the software.  
 
 
