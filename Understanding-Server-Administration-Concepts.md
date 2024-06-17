@@ -81,4 +81,13 @@ Your organization must be able to prove license compliance if it is audited.
 # Version Compatibility
 Licenses may permit users to use a specified software version and any version previous to that one. This is what license backward compatibility can come into play. Licenses that are forward compatible permit the use of the current software version and one or more future releases of the software.  
 
+# Summery 
+Sysadmin's role includes understanding the server's place in the network as a components that provides services to end user workstations or remote clients. 
+
+1. Compare and contrast proprietary licensing versus open source. What are the benefits and drawbacks of each?
+
+- Both types of licensing are night and day when you compare them. For FOSS, the benefit is that there is no startup cost, features can be introduced by the community, but there is no reliable vendor support. Proprietary licensing has some costs associated with it's purchase, you get reliable vendor support, but the source code can not be modified or seen. 
+
+- Overall, the choice of which licensing to choose largely depends on the organizations needs and objective. If price is not an issue and you need reliability then proprietary is the way to go. If cost and the need to modify the software are top of mind, then FOSS will fulfill your needs.   
+
 
