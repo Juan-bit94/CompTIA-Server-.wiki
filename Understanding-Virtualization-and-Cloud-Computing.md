@@ -62,3 +62,47 @@ Enterprise virtualization solutions that rely on Type 1 hypervisors have a more 
 
 VMs may also be managed from the command line. Such administration permits efficient, scheduled, consistent, and automated management.   
 
+# The Purpose and Operation of Virtualization 
+Cloud computing takes the concept of virtualization a step further. Servers hosted in the cloud are still VMs. They are hosted in a cloud service provider (CSP) datacenter. Cloud computing offloads responsibility for various aspects of the server lifecycle from your enterprise to the CSP. 
+
+Cloud computing is prevalent in today's IT infrastructure. When standing up a new server, once of the earliest discussion points should be whether to deploy the server on premises or in the cloud. 
+
+# Cloud Characteristics
+There are five characteristics defined by NIST that describes cloud computing.
+- On demand self service: resources are provisioned when needed by the consumer without relying on the CSP.
+- Broad network access: services are available on the business network or the internet from most kinds of network connected devices. 
+- Resource pooling: compute resources are pooled together and then allocated to tenants on an as needed basis.  
+- Rapid elasticity: resource use is scaled up and down as needed, permitting consumers to pay for the quantity of resources that they need at any given time. 
+- Measured service: resource utilization is monitored and billed based on actual use. 
+
+Cloud computing changes how organizations manage capital expenditure (CapEx). 
+
+# Cloud Deployment Models
+There are three primary cloud deployment models, with a fourth that is simply any combination of the other three. These models define who is responsible for the data center that hosts the underlying infrastructure of the cloud services. 
+
+- Private cloud
+- Public cloud
+- Community cloud
+- Hybrid cloud
+
+A private cloud consists of one or more data centers that provide services exclusively to a single organization, and these are owned and maintained by that organization. They provide significant data security because hardware resources are not shared across multiple clients, but this is expensive. Example, an organization owns a data center, it has IT staff of cloud admins to manage the data center, and this allows the organization to offer cloud services to other employees.  
+
+A public cloud solution consist of data centers owned and maintained by CSPs that then share resources of the data centers to customers. Customer data is dynamically allocated to available hardware resources as needed. This provides cost savings, but an increased risk to data due to shared resources. Examples of this are CSPs such as AWS, Azure, and Google Cloud.
+
+Community clouds exist in a data center owned and maintained by several organizations, and its resources are available exclusively to those members. This provides cost savings and a higher degree of security. Example, organizations have partnered with each other to invest in a data center and the IT staff to support it. 
+
+The hybrid cloud model is any combination of the above three cloud deployment models. An organization may choose to store some data in a private cloud deployment for security but other data in a public cloud deployment for cost savings.
+
+# Cloud Service Models
+There are many models available for cloud service models. One way to understand the service models is to consider whether responsibility for support lies with the CSP or the organization.    
+
+Software as a Service (SaaS): Consumers have access to the software, but the responsibility for installing, maintaining, patching, and upgrading that software lies with the vendor. The vendor is also responsible for supporting the underlying hardware and the OSs that run the software. 
+
+Platform as a Service (PaaS): The CSP supports the service structure, and consumers then populate and use that structure. The service structure may be databases or development environments. Consumers are also responsible for the day to day management of the platform. Support for the underlying hardware and OSs lies with the vendor. 
+
+IaaS: Consumers access hardware that is made available and maintained by the CSP. Consumers install and maintains OSs and applications on that hardware, without having to absorb the cost of hardware support. IaaS is essentially the use and control of VMs hosted in someone else's data center.  
+
+# Cloud Service Providers 
+There are many key players in the cloud services realm, but three of the most common are Amazon, Microsoft, and Google. All three of the major CSPs satisfy the three cloud service models. They each provide many different options tailored to meet the IT needs of almost any business. 
+
+Cloud server admins must understand the security responsibilities of the organization and the CSP. This relationship is called the shared security model. The CSP is responsible for the physical security of the data center and hardware availability. The organization is responsible for the security of the data housed on that hardware.  
