@@ -6,3 +6,5 @@
 2 (Understanding Virtualization and Cloud Computing)
 
 3 (Understanding Physical and Network Security Concepts)
+
+4 (Managing Physical Assets) 
