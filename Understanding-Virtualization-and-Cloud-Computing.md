@@ -106,3 +106,26 @@ IaaS: Consumers access hardware that is made available and maintained by the CSP
 There are many key players in the cloud services realm, but three of the most common are Amazon, Microsoft, and Google. All three of the major CSPs satisfy the three cloud service models. They each provide many different options tailored to meet the IT needs of almost any business. 
 
 Cloud server admins must understand the security responsibilities of the organization and the CSP. This relationship is called the shared security model. The CSP is responsible for the physical security of the data center and hardware availability. The organization is responsible for the security of the data housed on that hardware.  
+
+# The Purpose and Operation of Virtualization 
+Sysadmins have to consider choosing between an on-premises or a cloud-based deployment. Service availability, cost, control, and security are factors. Not all services and applications are hosted in the cloud and not all industry regulations will permit cloud deployments.  
+
+# On-Premises, Physical Server
+The traditional server infrastructure has included a secured server room containing one or more racks of physical servers. Each server has a single OS installed on it. This sort of deployment allows for customized hardware and applications solutions, these are less flexible than on premises or cloud virtual deployments.
+
+The organization is responsible for all aspects of maintaining the servers, provisioning, administration, security, troubleshooting, and purchasing.  
+
+The most important aspect of maintaining physical servers is the ability to retain control of the server itself and the data stored on it. 
+
+# On-Premises, Virtual Server
+On premises virtual servers are similar to physical server deployments, but VMs often provide greater scalability, disaster recovery, and high availability. Custom hardware or applications may be more difficult with virtualized servers. 
+
+Like on-premises physical server deployments, on-premises virtual servers allow an organization to retain complete control of the hardware, OS, applications, and data.  
+
+# Cloud, Virtual Server
+Cloud services remove the direct support costs and effort for hardware, patching, and other admin tasks. At the same time, cloud virtualization may increase disaster recovery and high availability. 
+
+Cloud services provide simplified licensing and a pay as you go model, resources are easily scaled depending on requirements. Organizations lose a certain amount of control when it comes to cloud based deployments. Access to resources is also dependent on a reliable and sufficiently fast internet connection. 
+
+# On-Premises Vs Cloud Deployments
+Small and medium-sized organizations may prefer a cloud deployment due to its flexibility and low initial costs. Organizations with unique or high security requirements may choose an on-premises deployment to retain full control of the data and services. 
