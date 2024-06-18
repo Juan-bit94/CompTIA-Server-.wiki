@@ -129,3 +129,13 @@ Cloud services provide simplified licensing and a pay as you go model, resources
 
 # On-Premises Vs Cloud Deployments
 Small and medium-sized organizations may prefer a cloud deployment due to its flexibility and low initial costs. Organizations with unique or high security requirements may choose an on-premises deployment to retain full control of the data and services. 
+
+# Summary 
+
+1. What cloud based services are you using at home? At work?
+
+- I use AWS to set up a testing environment. 
+
+2. What benefits does the scalability of virtualization bring to the services hosted on servers?
+
+- The benefits are many, such as quick deployment, flexibility in scaling up and down, and data can be duplicated for redundancy and availability.  
