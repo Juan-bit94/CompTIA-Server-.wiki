@@ -13,3 +13,94 @@ Server hardware is managed differently than workstation hardware. The server cha
 The form factor for most servers is rack mountable, meaning the server chassis is designed to be installed into a rack in the server room. The chassis is designed to house redundant components, such as power supplies, HDDs, and NIC. Racks also help to organize power and networking cabling. 
 
 # Server Chassis Types
+Servers are available in a tower form factor, much like a standard workstation, or in a rack-mounted form factor. 
+
+A server with a tower form factor fits easily into space not normally designed for large servers. Tower servers are arranged on shelves or tables, where they are easily accessed. Tower form factors are less space efficient than rack-mounted servers, however they consume space vertically. 
+
+Servers may also be deployed as blades. Multiple blade servers are installed in a single chassis, or blade enclosure. Each blade has its own CPU, memory, and storage connections, but all share redundant power supplies, cooling, and other components. The blades themselves are hot swappable in the event of a failure or a need to scale the system. 
+
+Blade enclosures are often standardized into units for installation in racks. The enclosures provide the blades with redundant power, network connections, and cooling. Because there are fewer supporting components, the blade systems are more heat efficient. 
+
+Blades and blade enclosures are particularly useful for web servers, virtualization servers, and clustering. Several blades in an enclosure consume less power, generate less heat, and use less space than do standalone rack-mounted or tower servers. 
+
+The rack form factor is standardized and offers a great many advantages. The racks are 19 inches wide, and their vertical height is measured in units. The servers mounted in a rack are stacked very tightly together for cooling and space efficiency. The rack may also support other network devices, such as routers and switches, that are the same standardized size. 
+
+Such standardization makes it much easier to store, organize, and secure the servers and related devices. The racks themselves are mounted to the floor. Aisles in front of and behind the servers provide administrators with access to physical connections, etc.   
+
+# Mounting Server and Network Devices in Racks
+Rack mounting is the most common form factor for most server rooms. These deployments start with a standardized storage rack. The rack is secured to the floor for stability. It is also usually installed into an isolated server room to provide physical security, dedicated power, and cooling. Once the rack is installed, power is drought to it, and then servers and network devices are placed in it. 
+
+The number of available storage units defines rack size. As noted earlier, rack-mounted servers are one or more units in size. For a very small facility, a 6U or 8U rack may be sufficient to house one or two servers, a router, and an uninterruptible power supply (UPS). 
+
+For larger environments, a rack as tall as 42U may be deployed. Large server rooms and data centers may have a great many of these full-sized racks. Small racks may also be used in network closets for devices such as routers, switches, patch panels, and telecom devices. 
+
+Rails are attached to the server's chassis and then the rack. These rails permit the server to slide forward out of the rack for service or removal. 
+
+Adequate air circulation is essential to keep the devices mounted in the rack cool. Heat is detrimental to the performance and lifespan of electronic devices. Best practices for cooling rack-mounted devices:
+
+- Provide air circulation through the rack doors (front and back).
+
+- Use fans to circulate air through the rack. Take care to address dust and other contaminants that might cause additional issues. 
+
+- Do not fill a rack to capacity. Too many devices may provide a heat load that the rack cannot dissipate. 
+
+- Monitor temperature. Some servers, for example, include temperature sensors on the motherboard and chassis. These components may also include alert capabilities. For centralized administration, monitoring software aggregates temperature and other environmental concerns (humidity) into a single dashboard.
+
+Environmental sensors may be installed in racks to better manage the server. Running servers with optimal environmental conditions extends their lifespan. The sensors also alert you to potential problems before downtime is generated. 
+
+Examples of environmental sensors:
+
+- Temperature
+
+- Humidity
+
+- Water
+
+- Door closure
+
+- Airflow
+
+The sensor may communicate via simple mail transfer protocol (SMTP) or through proprietary interfaces. They may participate on wired or wireless networks. 
+
+An air conditioner is one critical method to control server room temperature. Air conditioner units must be sized properly to provide the appropriate amount of cooling. The target temperature for most server rooms is between 68 and 71 degrees Fahrenheit (25-27 degrees Celsius). The maximum temperature range should be 50-82 degrees Fahrenheit.  
+
+Calculating the capacity of the computer room air conditioning (CRAC) unit requires the following: IT load x 1.3. The IT load is the power consumption of all devices, measured in watts. Device vendors provide the power consumption values in their documentation. This calculation results in a system rating for the CRAC unit measured in British Thermal Units (BTU). Air conditioner units are rated for a number of BTUs.
+
+Server racks are organized into rows with aisles in between them. The aisles are there not only to provide physical access to the racks for admin but also to act as conduits for air ventilation. Organize the server racks to blow hot air into one aisle and pull cold air from another aisle. Orienting all the servers the same way maintains a flow of hot or cold air in the aisles to ensure efficient cooling. 
+
+Servers, especially the multi-unit devices, are very heavy. Tall racks require you to lift a server to or over the level of your head. Proper lifting techniques are recommended. It is essential to ensure the rack is secured to the floor. This prevents servers that are pulled forward on rails from overbalancing the rack and causing it to tip over. Floors must also be rated to properly support the weight of the servers, the rack, and any other IT equipment. 
+
+Power Distribution Unit (PDUs) allocate power from the UPS to the rack-mounted devices. The PDUs are much more complicated than a simple power strip. They may include power monitoring, circuit breakers, and consumption measurements. It is a best practice to provide balancing and redundancy. 
+
+For example, a server with two power supplies has each one attached to a different PDU (which is attached to different UPS devices). Ensure that the devices connected to the PDU do not exceed its rating, especially in a failover situation. 
+
+The servers mounted in a rack connect to a single device that switches its attention among the servers. This device, known as a Keyboard video mouse (KVM) switch, has a single keyboard, monitor, and mouse attached to it, with connections to many servers. KVM switches provides keyboard, video, and mouse functionality to a great many servers while consuming very little space. 
+
+Dedicated consoles are another alternative. The console integrates a keyboard, monitor, and mouse into a single 1U tray that stows in the rack when not in use. 
+
+IP KVM switches use ethernet network connectivity to communicate with servers. These switches allow for remote administration from any distances. Traditional PS2/USB KVM switches operate within the limits of the server room. To decide on which KVM solution is best, evaluate the size of your server room and the number of servers you are supporting. 
+
+It is worth noting that remote administration via Remote Desktop Protocol (RDP) and Secure Shell (SSH) connections is very common. Use KVM connections when a more direct connection is required. 
+
+# Power Cabling 
+Redundant power is provided in many ways. First, the data center may have multiple electricity sources. Next, the server room connects two or more electrical circuits in the building. The server room has one or more UPS devices. The racks have multiple PDUs, and each server has multiple power supplies installed. 
+
+Ways to implement power redundancy:
+
+- Electricity brought in by two different service providers (power companies)
+
+- Electricity available via generators during an outage
+
+- Multiple electrical circuits in the building that are isolated from the rest of the buildings power. 
+
+- UPSs
+
+- Multiple PDUs
+
+- Multiple power supplies installed inside the server. 
+
+Power conditioners, either as separate devices or integrated into the power distribution devices, help to ensure the flow of electricity is steady. 
+
+You may see a variety of power connector from factors, but it is common to see the NEMA 5-15P and IEC C13/C14 connectors. 
+
+ 
