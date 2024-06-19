@@ -8,3 +8,5 @@
 3 (Understanding Physical and Network Security Concepts)
 
 4 (Managing Physical Assets) 
+
+5 (Managing Server Hardware) 
