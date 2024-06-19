@@ -123,3 +123,61 @@ Tracking servers:
 - Basic input/output system (BIOS)
 
 - OS 
+
+# Manage Documentation 
+Documentation that supports the server and network infrastructure is an effective tool for troubleshooting and day to day management. Baselines, workflow diagrams, and change management also help you to understand your environment better. 
+
+# Configurations and Baselines 
+Standing up or deploying a new server should be documented and standardized. Standardization is easily accomplished with VMs by using templates, which allow for consistent and efficient deployments. 
+
+Standardized components:
+
+- OS versions
+
+- Security software, such as antivirus or anti-malware solutions. 
+
+- Local account configuration for the admin and root accounts.  
+
+- Storage and RAID array configuration. 
+
+- BIOS password configuration (if using physical hardware)
+
+Each server should have a performance baseline that documents its normal behavior; this permits admin to empirically understand whether its performance has changed radically. 
+
+Baselines, and the related performance monitoring, begin with the four major subsystems of the server: processor, memory, storage, and network. Each subsystem is monitored, although the relative importance of each varies depending on the services the server provides. 
+
+Monitoring a Microsoft SQL Server deployment includes different information than monitoring an Active Directory (AD) Domain Controller or a Linux Apache webserver. 
+
+Here are a few examples of Microsoft Performance Monitor objects and counters that are used for an initial server baseline: 
+
+- Processor% Processor time 
+
+- Processor % User time
+
+- Memory - Pages/sec
+
+- Network Interface - Transfers/sec
+
+- Physical Disk - Disk Transfers/sec
+
+- Physical Disk - Average disk queue length 
+
+Gather real-time performance information by using various built-in Windows Server and Linux tools. This helps you understand your server's overall performance better. 
+
+Windows Tools:
+
+- Task Manager
+
+- Resource Monitor
+
+- Reliability Monitor 
+
+Linux Tools: 
+
+- Sar
+
+- Top
+
+- Uptime 
+
+# Design Documents 
