@@ -252,4 +252,30 @@ Some systems use HDD cages installed into the server chassis as bays for multipl
 
 For hot-swap cards, storage arrays may be made accessible or be controlled by Host Bus Adapter (HBA) and RAID controller cards. These cards are essential server components and therefore, may also be hot swappable. NICs may also be hot-swappable, depending on the system configuration. Check expansion card specifications and OS features.
 
-The server may contain other devices that are also hot swappable. Most servers are configured with dual power supplies to help ensure uptime. When one of the power supplies fails, the other one continues to power the server. Internal cooling devices, such as fans may also be hot swappable, depending on how they are powered.    
+The server may contain other devices that are also hot swappable. Most servers are configured with dual power supplies to help ensure uptime. When one of the power supplies fails, the other one continues to power the server. Internal cooling devices, such as fans may also be hot swappable, depending on how they are powered.
+
+# Troubleshoot Server Hardware
+Hardware failure indicator can take many forms. Initially, predictive failure analysis might inform your troubleshooting. There may be visual or auditory indicators, such as lights or beep codes. System failures such as crashes or lockups also indicate possible hardware issues. 
+
+Hardware failures may be caused by technical issues or environmental issues, such as temperature or static electricity. Failures may also be caused by misconfigurations by sysadmins, which can occur in the BIOS settings, the OS, or applications. Log files may be useful in troubleshooting hardware failures.   
+
+# Indicators of Common Hardware Problems
+There are many signs of imminent failure. Servers can communicate a vast amount of information to systems administrators. Log files, visual indicators, performance monitoring, and predictive failure analysis can all be used to anticipate problems. 
+
+Predictive failure analysis uses evidence from component use and direct experience to anticipate hardware failures. Storage device vendors, for example, may provide statistics that indicate the potential lifespan of devices. Your organization may also be able to generate predicative failure information by examining trends with service desk software, log files, and other internal measures. 
+
+Servers and their related components provide many visual and auditory clues about problems. LEDs can communicate the devices status, check the documentation to interpret the colors. 
+
+For example, you see a log file entry in Event Viewer that indicates a possible HDD failure. Upon entering the server room and examining the server housing the suspect drive, you notice that of the six HDD bays in the hot-swap cage, five are displaying a green LED, while the sixth shows a red LED. The logs and the indicator lights help to identify exactly which HDD has failed.
+
+A burned smell may originate from power supplies and other electrical equipment, indicating a problem. Components that overheat may give off the scent of burned plastic or wiring. System crashes or lockups can indicate various issues, including problems with power supplies, RAM, the motherboard, and other devices. 
+
+These lockups can also suggest problems with device drivers or other software, rather than hardware. 
+
+Memory sticks are particularly susceptible to power fluctuations and static electricity. Failed or failing RAM causes OS instability. With Windows Server, this usually causes a Blue Screen to occur. This Windows crash screen provides some clues as to the problem on screen or via a memory dump file that can help identify problems leading up to the crash. If the server successfully restarts, check the log files for more information. On Linux servers, a kernel panic error may indicate problems with RAM.  
+
+A small battery, such as the kind used in watches, provides a trickle of power to the motherboard's CMOS chip. This chip holds basic configuration information for the server. The battery will eventually fail. When that occurs, settings stored in the BIOS on the CMOS may be reset. The date and time may also not display correctly in the BIOS, but the battery is inexpensive and easy to replace. 
+
+When BIOS or startup errors occurs, or settings do not appear to be configured correctly, be sure to check this battery.
+
+Many different types of errors generate similar symptoms. Crash screens, lockups, and visual indicators all inform you that you need to further investigate the system's stability. Information gathered from sources such as log files and kernel dumps help to lead you toward memory, power supply, motherboard, device driver, and other issues.  
