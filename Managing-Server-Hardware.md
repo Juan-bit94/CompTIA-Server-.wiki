@@ -103,4 +103,26 @@ Power conditioners, either as separate devices or integrated into the power dist
 
 You may see a variety of power connector from factors, but it is common to see the NEMA 5-15P and IEC C13/C14 connectors. 
 
- 
+# Network Cabling 
+The network segment to which the servers are directly attached may include redundancy to help ensure availability and performance. In addition, connectivity might include twisted pair or fiber optic network media. Such media has standards that you need to know for successful management. 
+
+Redundant networking refers to eliminating single points of failure in the network infrastructure. Such redundancy is usually implemented in a mesh topology, where there are multiple communications paths through multiple network devices. Redundancy is particularly important for servers. 
+
+Redundancy for server to server communication (database replication, etc) and between the server LAN and the workstation LAN is usually sufficient. 
+
+The first area of network redundancy for a server is multiple NICs. Like any other component, NICs can fail, which would take a server with a single NIC offline. Administrators may choose to install additional NICs in the motherboard's expansion slots. 
+
+Once redundancy is achieved in the server, the next component is redundant network media. Because the server has multiple NICs, network media, such as twisted pair cable, is attached. This helps eliminate a disconnected or damaged cable as a single point of failure. 
+
+The next layer of redundancy is network switching. Two server NICs, with one network cable each, could be plugged into a single switch. When configured for NIC teaming, this design can increase bandwidth. The switch however, is still a single point of failure. To mitigate the risk, the cable from one server NIC could be plugged into a different switch than the cable from the second NIC. 
+
+Each network segment is connected to other segments via a router. If the router fails, the network segment is isolated from the rest of the network. A standby router may be configured to take over if the primary router goes offline. 
+
+Ensure network components, such as firewalls or routers, are not configured to block traffic in a manner that interferes with redundancy. 
+
+# Transmission Media Types
+Most data network use either copper or fiber optic cable media or radio based wireless media. 
+
+Copper cable is used to transmit electrical signals. There are two main types of copper cable: twisted pair and coaxial. Copper cable suffers from high attenuation, the signal loses strength over long links.
+
+Fiber optic cables carries very high frequency radiation in the infrared light part of the electromagnetic spectrum. Fiber optic cable supports higher bandwidth over longer links than copper cable does.  
