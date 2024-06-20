@@ -172,3 +172,84 @@ Local hardware administration includes the physical replacement and reconfigurat
 The KVM connection may be accomplished by using a KVM in a rack drawer. The server's interface whether GUI or CLI, will be displayed on the KVM. The KVM device may be connecting to the server via an IP based network connection or a serial connection, such as USB.  
 
 # Manage Server Components
+Vendors provide a Hardware Compatibility List (HCL). This permits sysadmins to discover hardware that may or may not function correctly with a given OS. Its beneficial if you are dealing with custom-built or nonstandard hardware configuration. 
+
+Microsoft provides the Windows Server Catalog website to consolidate information about server hardware tested for Windows Server products. 
+
+Red Hat provides a website where sysadmins can search for hardware and vendor compatibility for the various RHEL.
+
+One of the critical components is the server's CPU. The processor handles the actual "thinking" for the server. Server CPUs are often more powerful, complex, and expensive than the CPUs found in end-user workstations. 
+
+For example, Intel's primary server CPU is the Xeon processor. This processor usually has a much larger L3 cache than an Intel i7 processor does. This cache helps increase performance. In addition, Xeon processors are designed to work longer under heavy loads that servers experience. 
+
+Intel Xeon processors support the use of EEC RAM. EEC RAM is a feature that permit server class CPUs to operate more quickly and more reliably than a typical workstation CPU does. 
+
+Modern processors have multiple cores, or processors within the processor package. Server CPU packages have many cores, which permits code to be processed simultaneously. Modern processors also support multi-threading, in which each core is capable of working with two processing threads. Applications believe that there are multiple processors (or cores) installed, and the workload is distributed across them.
+
+Hardware-assisted virtualization is an essential feature to be aware of for server CPU selection. Because so many of today's servers are virtualized, it is critical to ensure that your server hardware platforms can host VMs. Hardware-assisted virtualization is a set of virtualization instructions for the CPU. 
+
+An example of a modern server processor can be seen by examining an Intel Xeon Gold6240R Processor, which offers up to 24 cores to the OS. This processor supports multi-threading and Intel Virtualization Technology (VT) for hardware-assisted virtualization. 
+
+When sysadmins think about servers, they rarely consider graphics processing. Many server OSs have no GUI whatsoever or may have only a basic GUI. The idea of GPUs is to offload processing away from the CPU, freeing up the CPU for processing only it can do. If some tasks are carried out by the GPU, then the CPU has more time for other jobs. These devices are often referred to as General Purpose GPUs. 
+
+Memory, or RAM, is a temporary storage location used by the CPU (and by some GPUs). RAM is a standard benchmark for anticipating a server's capabilities. Workstations also utilize RAM, but often a server requires far more RAM and better performance. 
+
+RAM speed is measured in MHz, and its quantity is usually measured in gigabytes (GB). The third common performance attribute of RAM is its bandwidth, which is measured in Mega Transfers/second (MT/s). Modern server memory is usually available in Double Data Rate (DDR) format. 
+
+For example, a Dell PowerEdge 940 rack-mount server contains 48 RAM slots for DDR4 memory, for a maximum of 6 terabytes (TB) of memory depending on the type of RAM installed. 
+
+It is important to try to predict the quantity of RAM required for a server. Such a calculation begins with the desired OS. Next, consider any applications that will run on the server. Finally, understand how those applications use memory. Some services are far more RAM intensive than others. Database servers and virtualization hosts require a great deal of memory, while file servers and basic web servers use significantly less.
+
+VMs need the same quantity of memory allocated to them as if they were physical server. One advantage that VMs have is that the sysadmin can reallocate RAM among them to ensure efficient memory use. 
+
+Not every physical server has the exact specifications or hardware configuration that you may require. Like a workstation computer, servers usually have at least one expansion slot. These slots allow additional hardware cards to be inserted, extending the functionality of the server. 
+
+The most common card type is Peripheral Component Interconnect Express (PCIe). One common example of a PCIe expansion card is an NIC. You might add a NIC to a server if you need to connect the server to multiple networks or an integrated NIC has failed or is not fast enough for your needs. 
+
+The platform controller hub on modern server motherboards manages the data buses that are not integrated into the CPU. These buses include peripherals. The CPU itself is responsible for PCIe graphics management as well as access to RAM. 
+
+The primary expansion buses on the server are the Universal Serial Bus (USB) and the PCIe. Each of these buses permits additional devices to be attached to the server. In the case of PCIe, the devices include other USB connectors, NICs, storage controllers, or graphics cards. For USB, the devices include input devices or external storage devices. 
+
+For interface types, there are a variety of different ports on the back of the servers. These interfaces connect additional peripheral devices, provide network connectivity, or attach to the KVM switch. 
+
+Common ports:
+
+- USB for storage devices, keyboards, and mice
+
+- RS-232 for console management
+
+- VGA/HDMI for video
+
+- Rj-45 for Ethernet, console management
+
+Server components are constructed for durability and longevity under intense workloads. Processors, memory, storage devices, and expansion cards are designed to handle the demands of servers. Many vendors construct their server systems to be compatible with Microsoft Windows Server, or particular Linux distributions. If you upgrade components or build a custom server solution, be careful to reference the HCLs that apply to your chosen OS. 
+
+# Storage Drives 
+Most servers utilize at least some internal storage in the form of one or more HDDs. These drives attach via SATA, SAS, or SCSI controllers. OSs are installed on one of these drives, servers may also be connected to external storage, such as network attached storage (NAS), SAN, or just a bunch of disks (JBOD) devices. 
+
+More storage drive maintenance consists of discovering sections of the drive that may no longer be writable and anticipating drive failures. Storage disk failures are common issue that plagues most computers, including servers. 
+
+Storage disk failures are often related to human error, firmware issues, or physical damage. For human error, ensure any BIOS/UEFI configuration changes are tested and documented before implementation. Test and apply manufacturer firmware updates, too. Storage disks are susceptible to heat damage, so proper cooling and ventilation are essential. This ventilation is necessary for many of the server's components, not just for storage disks. 
+
+Both Windows Server and Linux include a variety of disk maintenance utilities. 
+
+- Windows has the chkdsk tool to aid sysadmin with disk maintenance. Chkdsk scans a storage disk for errors within the NTFS file system. Use the following chkdsk syntax to verify the M: drive and fix any errors: chkdsk m: /f
+
+- Linux includes a similar utility named "fsck" to check disk file systems. This tool includes the option to fix discovered errors. Here is the syntax: fsck /home
+
+Misconfigured settings in the BIOS or OS configuration files may also cause storage disks not to be recognized. Mistakes in the Windows Registry or the Linux /etc/fstab file may also cause disks to be unrecognized or inaccessible. 
+
+Log files, such as Windows Server Event Viewer or Linux dmesg kernel log, provide clues about storage disk issues or imminent failures. 
+
+Administrators use many strategies to mitigate storage disk failures. Backups, RAID arrays, and data redundancy are all examples of mitigation techniques. Proper disk maintenance practices are also part of these strategies. 
+
+# Hot-Swappable Hardware
+Hot-swappable devices are added or removed from the server without a reboot. This is essential for servers because reboots are downtime. The most common device is a USB flash drive, but servers can support many other hot-swap components. In some instances, power supplies, HDDs, RAM sticks, and even CPUs may be added or removed without restarting the server. Check the hardware specifications, as well as the OS requirements, to better understand exactly what devices are hot-swappable on the system. 
+
+There is nothing specific about the disk drive itself that makes it hot swappable. Instead, replacing HDDs without restarting the server is a combination of the capabilities of the physical server bays, the OS, the RAID controller, and the file system. 
+
+Some systems use HDD cages installed into the server chassis as bays for multiple storage devices. These cages maximize drive density and enable quick HDD changes in environments where hot-swap storage is used. 
+
+For hot-swap cards, storage arrays may be made accessible or be controlled by Host Bus Adapter (HBA) and RAID controller cards. These cards are essential server components and therefore, may also be hot swappable. NICs may also be hot-swappable, depending on the system configuration. Check expansion card specifications and OS features.
+
+The server may contain other devices that are also hot swappable. Most servers are configured with dual power supplies to help ensure uptime. When one of the power supplies fails, the other one continues to power the server. Internal cooling devices, such as fans may also be hot swappable, depending on how they are powered.    
