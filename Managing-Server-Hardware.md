@@ -126,3 +126,49 @@ Most data network use either copper or fiber optic cable media or radio based wi
 Copper cable is used to transmit electrical signals. There are two main types of copper cable: twisted pair and coaxial. Copper cable suffers from high attenuation, the signal loses strength over long links.
 
 Fiber optic cables carries very high frequency radiation in the infrared light part of the electromagnetic spectrum. Fiber optic cable supports higher bandwidth over longer links than copper cable does.  
+
+# Server hardware maintenance 
+Server administration may be performed locally (logged in to the server directly) or remotely (logged into the server over a network connection). Each method has its advantages, remote connectivity is preferred and usually the most convenient. 
+
+Components such as CPUs, graphics processing units (GPUs), memory, and storage are often specialized for servers. These components often tolerate higher workloads and provide greater resiliency compared to workstation components. Such components, such as storage disks, may be hot swappable. 
+
+# Local Hardware Administration and Out-Of-Band Management 
+It is best practice for administrators to manage servers and other network devices remotely, which is often done over the production network using protocols such as SSH, Virtual Network Computing (VNC), and Remote Desktop. Mixing the two traffic types isn't usually a problem. The network connection is available for the administrators as long as the server or other network device is online. 
+
+Out-of-band management uses a second dedicated physical connection to the server known as a console port. This connection provides administrative functionality through specialized software that allows for control of the device independently of the OS. A sysadmin can manage a server even if the OS is offline or uninstalled.
+
+Reasons for out-of-band access:
+
+- Increased security by separating administrative traffic away from production network traffic. 
+
+- Remote power on and power off of servers and other network devices. 
+
+- Additional remote connection if the primary remote management tool is unavailable 
+
+- Unified extensible firmware interface/BIOS level access to servers
+
+- Remote drive access
+
+- Remote console or terminal access that is used for troubleshooting or configuration
+
+- Virtual administrative console that is used for access to VMs
+
+Connection types
+
+- IP keyboard/video/mouse (IP KVM)
+
+- RS-232 serial ports
+
+- USB
+
+- Modem that permits remote dial up 
+
+The SNMP allows for network monitoring to help anticipate and address problems. If the network devices are down and SNMP info is no available, then out of band management will be essential. 
+
+Your server room may be equipped with a crash cart for local out of band management. The cart contains a secured laptop that is used solely for out of band connectivity to servers and network devices. It is mobile and designed for an admin to stand and use it comfortably. The cart includes all necessary cables for establishing an out of band connection to any device in the server room. 
+
+Local hardware administration includes the physical replacement and reconfiguration of failed components. Often, this reconfiguration is accomplished by connecting to the server with a KVM switch or a crash cart equipped with a laptop and appropriate connection cables. While most server administration takes place over the standard network, out of band management uses a dedicated connection with greater access to the server's BIOS/UEFI settings, NIC configurations, RAID controllers, and other firmware management tools. 
+
+The KVM connection may be accomplished by using a KVM in a rack drawer. The server's interface whether GUI or CLI, will be displayed on the KVM. The KVM device may be connecting to the server via an IP based network connection or a serial connection, such as USB.  
+
+# Manage Server Components
