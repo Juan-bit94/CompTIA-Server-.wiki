@@ -279,3 +279,103 @@ A small battery, such as the kind used in watches, provides a trickle of power t
 When BIOS or startup errors occurs, or settings do not appear to be configured correctly, be sure to check this battery.
 
 Many different types of errors generate similar symptoms. Crash screens, lockups, and visual indicators all inform you that you need to further investigate the system's stability. Information gathered from sources such as log files and kernel dumps help to lead you toward memory, power supply, motherboard, device driver, and other issues.  
+
+# Causes of Common Hardware Problems
+When troubleshooting, it is useful to divide problems into technical, environmental, or misconfiguration issues. 
+
+For technical issues, temperature issues can cause many problems. The temperature may be too high in the server room or within the server's chassis. Within the chassis, cooling fans may fail, and heat sinks may be improperly seated. Internal cable routing for power, HDDs, and other devices may interfere with proper air flow. For random or unexplained shutdowns/performance issues, consider the server's internal temperature.
+
+Most servers are equipped with dual power supplies for redundancy. Many of those power supplies are also hot swappable and can be replaced without bringing the server down. Before installing a new power supply, verify that all power connections to the motherboard and the devices are correctly seated. 
+
+Firmware exists on an embedded chip on controllers such as motherboards, graphics cards and even NICs. The manufacturer may update such firmware to correct problems or expose new functionality. It is possible to render a device unusable if an incorrect firmware update is applied to it or the application process is interrupted by a power failure. When updating the firmware, make sure that the version is correct. 
+
+Use system documentation to ensure that any replacement or upgraded components you install in your server are compatible. Vendors HCLs can also aid in confirming that you are using the right devices. This is particularly true for components such as RAM sticks. Devices that attach to the USB or PCIe busses may be more flexible. 
+
+For environmental, dust and other small particulates are a significant environmental concern in the server room. Dust builds up on fan blades, slowing the fans and preventing them from providing sufficient cooling. The fans also wear out more quickly. On the motherboard, dust is an insulator, keeping heat from dissipating as efficiently. It is vital to make sure that dust does not impede cooling.
+
+Humidity plays an essential role in the server room. Humidity needs to be correctly balanced. Too little humidity, and static electricity may build up. Too much and moisture in the air may condense on components. The recommended humidity level is between 40 and 60% rH. A hygrometer helps you to regulate server room humidity.  
+
+The recommended server room temperature is 68-71 degrees Fahrenheit (20-21.6 Celsius), though the range may be between 50 to 80 degrees ( 10 - 26 Celsius). Some servers have temperature sensors that alert you when the device is overheating, and a thermometer in the server room will help, as well. 
+
+CPU and GPU overheating may be caused by applications overutilizing resources or if the processor is being over clocked. Overheating can also be caused by an inadequate heat sink or a server chassis that does not have the appropriate air flow. 
+
+Misconfigurations are an additional cause of server problems. These misconfigurations may be due to typographical errors or other mistakes by administrators. Common misconfigurations include the following: 
+
+- Incorrect device drivers installed
+
+- Incorrect hardware installed
+
+- Incorrect BIOS/UEFI settings
+
+- Mistakes in the Windows Registry 
+
+- Errors in Linux configuration files
+
+- Incorrect service settings
+
+- Incorrect firewall configurations 
+
+When troubleshooting hardware issues, it is valuable to categorize the problem as technical, environmental, or configuration to better narrow the scope since it helps guide towards the next steps in the process.
+
+# Tools and Techniques for Troubleshooting Hardware 
+Examine some tools and techniques that help with the troubleshooting process. This section covers preparing a workspace, physical hardware considerations, information on firmware and diagnostic tools, and log files for OSs.
+
+When troubleshooting hardware, provide yourself with a workspace that is convenient and protects the hardware. A well organized workspace with plenty of room to spread out components is essential. You also need to a good tool kit and containers to keep track of screws and other small parts. Troubleshooting tools"
+
+- Large, well organized workspace
+
+- Tool kit
+
+- Antistatic mat
+
+- Antistatic wrist strap
+
+- Antistatic bag
+ 
+- Compressed air
+
+Now that you have all of that, you can open the case and perform an upgrade. Let's say you want to install more RAM. During troubleshooting (and during installation), ensure that RAM sticks, expansion cards, and cable connectors are properly seated. 
+
+For example, after your RAM upgrade, you discover the server's NIC does not seem to work. Ensure that the NIC was not accidentally dislodged from the PCIe expansion slot where it is installed. Firmly but carefully press down on the components to be certain they are seated correctly and making a good electrical connection. Also, confirm that power cables and data cables (such as SATA data cables to HDDs) are well seated and have not been dislodged. 
+
+For firmware and diagnostic tools, firmware is used to manage individual server components, including RAID controllers, NICs, and other specialized hardware. Firmware is very specific to the vendor and the device. You should only upgrade the firmware with the updates recommended by the vendor. 
+
+Hardware vendors make firmware updates available online and include instructions to apply the updates. In addition, many hardware vendors provide tools to diagnose problems with the hardware devices that they have created. Downloading and using such tools helps to identify issues or misconfigurations. 
+
+One of the components you may wish to test during hardware troubleshooting is RAM. The memory sticks are vulnerable to electrostatic discharge, physical damage, or heat which may cause the RAM to ultimately fail. Unfortunately, such problems may also cause intermittent failures, which are much more challenging to troubleshoot. 
+
+The complete failure of RAM is relatively easy to diagnose. If you know that the server has 32 GB of RAM installed, but the OS only recognizes 16 GB, you can reasonably certain that something is wrong with the memory. 
+
+Software such as the Windows Memory Diagnostic tool tests RAM and identifies specific memory sticks that are not functioning correctly. For a Linux server, download and install the memtester tool.
+
+Earlier in this lesson, you learned about diagnostic tools for storage drives. Windows Server uses chkdsk to search for damaged areas of the HDD. Linux relies on fsck to accomplish the same task. 
+
+You can check NICs by using a hardware loopback device. Use the ping utility to verify that the NIC is functioning correctly. While using ping is not entirely effective in diagnosing hardware issues, it can be a useful step.
+
+- For Windows: ping 127.0.0.1
+
+- For Linux: ping -c 127.0.0.1
+
+Log files are one of the most useful troubleshooting tools available to sysadmins. The Windows log file system is named " Event Viewer ". The primary part of Event Viewer to check for hardware issues is the System log. Event Viewer has many features for filtering and searching log files to help discover exactly the information you need. 
+
+Linux log files are generated by a service named " rsyslog ". By default, rsyslog stores log files in the /var/log directory. 
+
+When the linux system boots, kernel messages are gathered by dmesg. You can run this command, along with a wide variety of options, to display information about hardware that was discovered by the kernel during the boot process. Here are some examples of using dmesg:
+
+- dmesg | less - breaks the output of dmesg into pages
+
+- dmesg | grep network - searches the dmesg output for the keyword network 
+
+For Power-On Self-Test (POST) Codes, when the system boots, firmware runs a series of tests to ensure the expected components exist and are functional. This process is known as a POST. A series of codes are generated when the system fails its POST. These  codes are specific to the BIOS vendor and provide significant clues as to the cause of the failed start process. Codes may include the following:
+
+- failed or missing CPU
+
+= failed or missing memory
+
+- Motherboard failure
+
+- Power supply failure 
+
+POST codes may be stored for later reference or communicated via LED or sound. Some servers include an LCD panel that offers troubleshooting information if the server cannot boot normally, such as POST codes, temperature settings, or indicators of failed hardware. 
+
+Virtualization allows organizations to more efficiently use the compute power available in a server. However, it is possible to overallocated resources to VMs. For example, three VMs on a host server could each be allocated 4 GB of RAM. The host OS also needs RAM, let's sat 4 GB.  That's a total of 16 GB of RAM that has been allocated. However, the physical server may only have 8 GB of RAM installed. Such overallocation can overheat components, such as CPUs, and reduce the system's overall effectiveness. 
