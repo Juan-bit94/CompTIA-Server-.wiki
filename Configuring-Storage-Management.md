@@ -158,4 +158,10 @@ Most sysadmins will not choose to add USB drives to a server for security, perfo
 Another storage media type is Secure Digital cards. These storage devices are mostly found in tablets, laptops, cameras, and other peripheral devices. Servers may have SD card slots to facilitate data transfers from external devices. External card readers may also attach to servers via USB connectors.
 
 # RAID Levels and Types 
-  
+To provide greater redundancy and fault tolerance, the server's storage may be managed by a redundant array of independent/inexpensive disks controller (RAID). There are many types of RAID arrays, and you will choose which types are appropriate depending on your needs.
+
+- RAID 0: Disk striping, very fast but no fault tolerance, loss of data with 1 failed drive. 
+
+- RAID 1: Disk mirroring, fault tolerance, inefficient use of capacity, protects data even with the loss of 1 drive. 
+
+- RAID 5: Disk striping with parity, speed and fault tolerance, protects data even with the loss of 1 drive. 
