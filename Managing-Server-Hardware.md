@@ -370,7 +370,7 @@ For Power-On Self-Test (POST) Codes, when the system boots, firmware runs a seri
 
 - failed or missing CPU
 
-= failed or missing memory
+- failed or missing memory
 
 - Motherboard failure
 
