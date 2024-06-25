@@ -1,0 +1,161 @@
+# Introduction 
+Administering server storage can be one of the most challenging tasks for sysadmins. There are choices between traditional HDDs and solid-state drives (SSDs), as well as choice for connectivity. These choices impact speed and resiliency for data reads and writes. 
+
+# Objectives 
+- Manage storage 
+
+- Troubleshoot storage
+
+# Manage Storage 
+Storage management must include several factors, including capacity planning and what type of storage solution to use. Capacity planning may be difficult, especially with the transition to cloud-based storage. Traditional HDDs are falling out of favor, with an increased reliance on SSDs. 
+
+There are many ways of connecting storage devices to servers, both internally and externally. Redundancy, in the form of Redundant Array of Inexpensive Disk (RAID) configurations, is essential to protecting user data. 
+
+Finally, network-based storage, including file shares, NAS, and SAN solutions are common in today's environments. 
+
+# Capacity Planning    
+Server administration frequently requires lots of attention to storage. Storage capacity planning is the first step in effectively managing storage. Capacity planning measures current utilization in order to predict storage needs before all the space is consumed. 
+
+The key factor in capacity planning is the role of the server. File servers often require lots of storage capacity. These servers may store several different kinds of information:
+
+- User home directories
+
+- Department project directories 
+
+- Multimedia content 
+
+- Archived content 
+
+- Collaboration software content 
+
+Other server roles, such as database or network infrastructure service, may have different capacity requirements. 
+
+Automated software suites help sysadmins understand current storage consumption and track trends to predict future storage requirements. 
+
+Several technologies help administrators enforce capacity management rules
+
+- Disk quotas - this enforce a consumption limit
+
+- Data deduplication - this eliminates duplicate information found in blocks of data for more efficient storage capacity use 
+
+- Compression - reduces the space consumed by files by using compression algorithms
+
+The common use of STaaS has changed how sysadmins manage HDD space. Services such as Dropbox, Google Drive, AWS, and others provide scalable, inexpensive, and managed storage solutions that may reduce the amount of on-premises storage required. 
+
+# Hard Drive Media Types 
+Modern HDD storage uses two media types. There are also hybrid solutions that combine the two media types. Magnetic HDDs containing rotating disks and access arms have been the dominant form of server storage for decades. SSDs have become more prevalent in the last ten years in both servers and end-user workstations. 
+
+Traditional hard disk drives (HDDs) use magnetic disks to store data. The content is read and written with an access arm. The disks spin to allow the arm to retrieve the requested information. HDD rotation speeds, measured in rotations per minute (RPM):
+
+- 5400 RPMs - common in laptops and desktops 
+
+- 7200 RPMs - common in laptops and desktops 
+
+- 10,000 RPM - common in servers 
+
+- 15,000 RPMs - common in servers
+
+Spin speeds also impact the disk's cost and battery consumption ( for laptops). In general, traditional HDDs tend to have higher capacity, slower access speeds, and cheaper cost than SSDs. 
+
+Solid state drives (SSDs) use flash memory to store data, much like RAM or USB flash drives. The result is that SSGs are much faster at reading and writing data than HDDs. The performance benefit is important, especially when it comes to busy servers. SSDs are available in several different form factors, which are discussed in a later section. 
+
+The use of SSDs in servers is becoming much more common. Some aspects of SSD must be carefully considered. For example, SSDs have a lower number of reads and writes compared HDDs. The reason for this is that SSDs store data in memory cells, and each time data is written to a cell, the  oxide layer that actually stores the information is degraded. Eventually, depending on the number of writes, the cell is no longer capable of storing information accurately. This limit is referred to as an SSD's endurance. SSDs use software to implement war leveling ( the even use of all the storage cells). As the technology continues to evolve, this limit is changing.
+
+One way of calculating SSD endurance ratings is Drive Writes Per Day (DWPD). The formula assumes an overwrite of the entire drive once per day for a given number of years (the years might represent a manufacturer warranty for example).
+
+Consider a 100 GB SSD with a DWPD rating of one and an estimated five years of usable life. 100 GB overwritten per day x 365 days in a year x 5 years = 182.5k cumulative writes. 
+
+SSDs designed for enterprise use are more durable, with a higher associated cost. 
+
+Hybrid drives combine the best attributes of HDDs and SSDs. Specifically, the speed benefit of SSDs is maximized by using that storage as a cache for frequently accessed data, and the cost-effective higher capacity of traditional HDDs is maximized for overall storage.
+
+There are two primary types of hybrid drives: 
+
+- Dual-drive hybrid: two physical drives are installed (one SSD, one HDD). The user or the OS then manages what data is stored on each drive. 
+
+- SSD hybrid: the SSD is contained in the same physical device as the HDDs. Data management is handled by the storage device itself. 
+
+Hybrid drives may be an effective solution for some file servers. 
+
+When it comes to selecting a storage solution for servers, there are several points of comparison. As a general rule, the following considerations must be made. 
+
+- Noise: SSD is quieter 
+
+- Power: SSD consumes less power
+
+- Capacity: SSD and HDD are about equal
+
+- Cost: HDD is cheaper per GB of capacity 
+
+- Durability: SSD is less susceptible to physical damage 
+
+SSDs are appropriate in servers that support performance-oriented applications, especially those without too any write functions. HDDs are appropriate for servers that demand a high capacity at an economical rate, especially when performance is less of a concern, Archived data, for example, might be a good choice for HDD.
+
+# Hard Disk Interface Types 
+Storage requirements on a server are significantly different from those of a standard workstation. First, a server may be required to have far more storage capacity. Next, the data on the server's storage devices may need to be accessed more quickly and by many more clients. Finally, server storage needs a very high degree of redundancy. 
+
+While a basic server configuration might start with a single internal HDD, it is much more likely that the server will have multiple drives installed to increase capacity. 
+
+There are several interfaces for attaching storage to a server. Some are internal, others are external. The choice between HDDs versus SSDs is fairly straightforward. The choice of what interface is required is much more difficult. Server motherboards will support specific interface connections, and you must choose storage disks that are compatible. 
+
+# Direct attached storage 
+Internal storage, also known as DAS, begins with an evaluation of performance and cost, which leads you to choose the appropriate interface for the disk controller and the disks themselves. The considerations are pretty simple - the better the performance, the bigger the cost. 
+
+- SATA: Serial Advanced technology Attachment 
+
+- SAS: Serial Attached SCSI
+
+- NVMe: Non-Volatile Memory Express   
+
+# DAS Controllers and Drives 
+The Serial ATA specification uses a dedicated connection for reading from the drive and a separate dedicated channel for writing to the drive. Unfortunately, SATA is a half-duplex technology, meaning that it can manage either a read or a write transaction at a given moment, but it cannot do both simultaneously. 
+
+SATA is commonly found in end-user workstations, where performance is far less of a concern. It may also be found in servers in situations where cost is more important than speed. In many cases, certain data do not have to be accessed extremely quickly. 
+
+SAS will almost always be a better choice for enterprise server solutions than SATA is. It has a much better performance-to-cost relationship, it includes error checking capabilities, and it is much faster for both reads and writes. Part of how it achieves this better performance is through full duplexing, or the ability to read and write data simultaneously. SAS is also much more scalable it supports up to 128 devices. 
+
+SAS utilizes SCSI commands, but unlike SCSI, it moves data serially rather than in parallel. This is another attribute that gives it better performance. SAS is a great choice when performance is important but cost is still a consideration. 
+
+Note: Many servers will support both SATA and SAS, and therefore one practice is to use SAS for hot or frequently accessed data, while using SATA for cold or less commonly accessed data. This strategy uses the best features of each of the technologies by balancing cost and performance based on the type of data. 
+
+NVMe implementations are a far more expensive endeavor, but the performance benefit over SAS is immense. This is the future standard for server drive interfaces, so keep that in mind when you're making purchase decisions. What makes NVMe so powerful is its reliance on the PCIe bus, rather than a dedicated storage bus like SAS and SATA use. This bus carries a great deal more data and is full duplex. NVMe transfers are basically 1 Gbps per PCIe lane. Therefore, a 16 lane bus (which is a motherboard specification) provides a 16 Gbps transfer rate. The potential downside of NVMe, besides its cost, is that the benefits are usually only realized for large file transfers. Basic small transfers, such as booting the OS, will not necessarily display any significant increase. 
+
+Comparison of the three DAS implementations:
+
+- SATA when cost is more important than performance, less need for scalability.
+
+- SAS to balance cost and performance, scalability
+
+- NVMe when performance is more important than cost, especially on servers that see lareg file transfers. 
+
+# DAS Drive Connectors 
+The M.2 specification, also known as the "Next Generation Form Factor", defines an interface connection for SSDs, SATA, and NVMe drives. 
+
+This standard provides a more flexible form factor to permit the design of drives that will connect easily to server, laptop, and desktop motherboards by using the USB, PCIe 3.0 and SATA interfaces. 
+
+M.2 connectors are notched, or keyed, so that they can only fit into the motherboard slot one way. The drives and boards will be labeled as B, M, or B+M. These connectors are the standard for current SSDs.  
+
+- M.2 B standard - 6 pins on the smaller tab
+
+- M.2 M standard - 5 pins on the smaller tab
+
+SSDs that utilize the M.2 standard come in different physical sizes. This can matter when trying to fit them into server cases. One of the key considerations is heat dissipation. 
+
+PCIe is an expansion bus on the motherboard. A variety of different expansion cards may be attached to the bus, including NICs, graphics cards, and SSD controllers. Servers containing a PCIe bus may have SSDs added to increase storage capacity and performance. PCIe-compatible SSDs have the appropriate form factor to be used in the motherboard expansion slot. 
+
+Devices connected to the PCIe bus may communicate at up to 15.75 Gbps, which represents a significant improvement over other communication busses. These devices also tend to be more expensive than the more common SATA III storage solutions. 
+
+It is not always practical for all storage devices to be contained inside the body of the server. External storage may be used to mitigate concerns over heat, physical space inside the server, or portability. 
+
+The external serial advanced technology attachment storage device transfers data at the 6 Gbps rate defined by SATA III. 
+
+USB3 and USB-C have largely replaced eSATA as external storage busses, and eSATA is considered to be a workstation-level technology, rather than a server solution. 
+
+USB solutions have been around for a very long time. The modern implementation is USB-C. This expansion bus may be used for a great many different peripherals, including Ethernet connectivity, displays, input devices, and storage devices. 
+
+Most sysadmins will not choose to add USB drives to a server for security, performance, and reliability reasons. External drives can be helpful in some situations, including backups, restores, and data transfers.
+
+Another storage media type is Secure Digital cards. These storage devices are mostly found in tablets, laptops, cameras, and other peripheral devices. Servers may have SD card slots to facilitate data transfers from external devices. External card readers may also attach to servers via USB connectors.
+
+# RAID Levels and Types 
+  
