@@ -10,3 +10,5 @@
 4 (Managing Physical Assets) 
 
 5 (Managing Server Hardware) 
+
+6 (Configuring Storage Management) 
