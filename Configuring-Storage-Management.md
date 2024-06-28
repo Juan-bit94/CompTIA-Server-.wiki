@@ -211,6 +211,22 @@ The Server Message Block protocol also may be used to share out folders from a N
 Note: The Common Internet File System (CIFS) is a dialect or an implementation of the SMBs protocol. Most references will be to SMB, and that is the proper term by today's standards. 
 
 # Network Attached Storage (NAS)
+An NAS device is essentially a group of storage drives with an NIC. NAS can be used to quickly and easily add capacity. Some NAS solutions can even be deployed with RAID configurations in order to better protect your stored data. 
 
+NAS storage adds another node to the network. The storage device consumes at least one IP address. It relies on available network bandwidth for performance. Adding an NAS to an already overwhelmed network increases network traffic and may result in unacceptable delays for users and applications to access data. On networks with adequate bandwidth however, NASs are quick and easy ways of adding storage. 
 
- 
+NAS devices share out folders to network clients using either NFS or the Windows solution of SMBs. They are basically simple file servers. NAS devices are easy to add to the network and relatively inexpensive, but their performance is affected by the overall network performance. As such, an NAS may not be the best choice for an enterprise storage solution. 
+
+# Storage Area Networks (SAN)
+Storage area network devices provide greater scalability, fault tolerance, and performance than do NAS devices. SANs, however are also significantly more complex and more expensive. 
+
+While the SAN is technically the supporting network between the servers and the storage devices, a complete SAN solution is made up of three primary components, in addition to the client workstations. The first component is one or more servers that manage access to the data. The second component is an isolated network between the servers and the storage infrastructure. The final component is the storage infrastructure itself. SAN allow organizations to connect disparate types of storage, such as tape and optical media. SANs also connect data storage across physical boundaries, such as remote data centers. 
+
+Note: The SAN infrastructure is transparent to the end user. In the case of a Windows user, they may simply have a drive mapped on their computer and will have no idea what the storage structure actually looks like. 
+
+- The servers may be Microsoft Windows Server installations. The server hardware will likely contain HBA cards for access to the storage infrastructure. 
+
+- The isolated network is the communications path between the servers and the storage infrastructure. There is typically a great deal of redundancy in the network to ensure that data access is highly available.  
+
+- The storage infrastructure includes the actual storage drives which are housed in separate boxes from the servers. The disk arrays consist of many HDDs, controllers, and the supporting components to connect to the SAN network. 
+
