@@ -162,6 +162,55 @@ To provide greater redundancy and fault tolerance, the server's storage may be m
 
 - RAID 0: Disk striping, very fast but no fault tolerance, loss of data with 1 failed drive. 
 
-- RAID 1: Disk mirroring, fault tolerance, inefficient use of capacity, protects data even with the loss of 1 drive. 
+- RAID 1: Disk mirroring, Fault tolerance, inefficient use of capacity, Protects data even with the loss of 1 drive. 
 
-- RAID 5: Disk striping with parity, speed and fault tolerance, protects data even with the loss of 1 drive. 
+- RAID 5: Disk striping with parity, Speed and fault tolerance, Protects data even with the loss of 1 drive.
+
+- RAID 6: Double parity, Fault tolerance with parity information written twice, Protects data even with the loss of 2 drives 
+
+- RAID 10: Disk mirroring and striping, Mirrored striped drives for speed and fault tolerance, Protects data even with the loss of 1 drive. 
+
+Raid 0 Disk Striping, this RAID design provides a great deal of speed but no redundancy whatsoever. The lack of redundancy means that there should never be mission-critical information stored on it. It may be appropriate for caching and other non-critical data. RAID 0 requires a minimum of two disks.
+
+RAID 1 Disk Mirroring, this RAID design provides a very high degree of redundancy. All content is written to both disks, and if one disk fails, the other disk has everything. This solution is excellent for mission-critical situations. The downside to mirroring is that drive space is not very efficiently used. RAID 1 requires a minimum of two disks. 
+
+RAID 5 Disk Striping with Parity, this RAID 5 design provides a good balance between performance redundancy, and cost effective capacity. Data is distributed across the stripes on the disks, as with RAID 0, but additional parity information is also written to the disks, which permits data to be recreated if one of the drives in the array fails. RAID 5 is a good general solution for most servers, though the performance of its writes is dependent of the RAID controller used. RAID 5 requires a minimum of three HDDs. 
+
+RAID 6 Disk Striping with Double Parity, this RAID 6 is designed to distribute data across a minimum of four HDDs the same way that RAID 0 and RAID 5 do, but it also distributes parity information across two disks. The result is that a RAID 6 array can recover data even with the failure of two HDDs. Reads are quick, like RQAID 5, but writes are slower die to the duplication of the parity data. It is a good general solution as long as the performance hit on write tasks is not a problem for your environment. RAID 6 requires a minimum of four HDDs. 
+
+RAID 10 Disk Mirroring with Striping, the last RAID solution that we'll look at is RAID 10. Basically, this is a RAID 0 stripe set that is mirrored. Rebuild times are fast, but the per-gigabyte storage cost are not as efficient as with RAID 5 or RAID 6. RAID 10 requires a minimum of four
+
+Note: Recall that a RAID array is only one layer of data protection plan. You should still be doing data backups on a regular basis, and in fact you may also be using other data protection tools, such as Windows Volume Shadow Copies.  
+
+Just a Bunch of Disks (JBOD) is a term for a collection of HDDs, often of different sizes and specifications, that are not organized into a normal RAID array. Instead, they are aggregated together into one ore more logical drives. There are no performances or fault tolerance benefits to using JBOD. It is easy to scale, flexible, and easy to manage. 
+
+Software RAID vs Hardware RAID, software RAID relies on the OS to manage the RAID array. Fist, that assumes the OS is capable of doing so, most server OSs can, but most client systems cannot. The computer's primary processing power handles the array. However, software RAID is usually cheaper that hardware RAID (it's rolled into the cost of the OS). 
+
+Hardware RAID relies on a separate controller to manage the array. This RAID solution does not consume resources from the system. It is typically faster, more reliable, and more flexible. Those advantages mean a higher cost. 
+
+Software RAID advantages: less expensive, fewer components to manage. Disadvantages are less flexible and consumes system and OS resources. 
+
+Hardware RAID advantages: faster, more flexible, does not consume server resources. Disadvantages are that it is more expensive, more components to manage, and more complex.  
+
+# Shared Storage 
+Direct attached storage (DAS) inside of a server is not the only storage solution. Network-based storage may also provide a cost-effective and scalable way to add capacity. NAS and SAN solutions may be used to extend storage in the enterprise. 
+
+# Network File Sharing Protocols 
+One of the most common servers on the network are file servers. These devices are designed to store large numbers of files. Workstations access to these files from across the network. Application layer protocols manage file access. The two most common protocols are the Network File System (NFS) and Server Message Blocks (SMB). 
+
+The NFS is common in Unix-based environments, though Microsoft Windows Server can share out directories to Unix Linux clients with it. NFS includes the ability to protect the shared directories by using permissions. 
+
+NFS is configured in Linux by using the /etc/exports file. You must also reload the NFS daemon after making changes to this file. In this example, you make a directory named /projects available to a network client named workstation01. The client will have read and write access: /projects workstation01 (rw, sync). You will also control access to the file by using standard Linux permissions, so you set NFS permissions to be open. 
+
+Note: If a user is logged on with root privileges to a linux client workstation, the user may retain root privileges across the NFS connection. This a bad security practice, so you may consider using the "root_squash" option to remap their connection to the local nfsnobody account on the NFS file server. 
+
+NFS client for Windows, to install the NFS client on windows 10, use the windows features function of control panel. To install NFS services on Windows Server, use the Add and Remove Services console in Server manager. 
+
+The Server Message Block protocol also may be used to share out folders from a NAS (as well as from a traditional file server). SMB is the standard Windows protocol for sharing, though there is an SMB client that can be installed on Linux computers to permit them to access resources shared from a Windows server. You can also install a service named Samba on a Linux server to share out directories from the Linux box to Windows clients using this native Windows protocol. To share a folder from a Windows Server system, right click on the folder, select the sharing option from the context menu, and then configure access. Alternatively, you can select Advanced Sharing form more options. 
+
+Note: The Common Internet File System (CIFS) is a dialect or an implementation of the SMBs protocol. Most references will be to SMB, and that is the proper term by today's standards. 
+
+# Network Attached Storage (NAS)
+
+
+ 
