@@ -172,3 +172,45 @@ VMware developed the virtual machine file system (VMFS) to host multiple VM disk
 
 - VMFS (ESXi): Optimized for virtual machines, multiple VMs can read/write, scalability 
 
+# Configure Network Settings
+Server administration requires a basic understanding of networking. You must know about the seven layers of OSI, TCP/IP protocol suite, protocols and port numbers. Additionally, nodes and their three identities: physical address, logical address, and a hostname. 
+
+# Review Network Fundamentals 
+Networking skills are essential for server administrators. You must understand where in the network your servers will reside and how to configure them to participate in network communications. One needs to review a few basic network fundamentals, including the OSI model and the TCP/IP protocol suite. 
+
+# The OSI Model
+The open systems interconnect (OSI) model conceptualizes network communications by dividing the process into a series of steps that are organized into seven layers. These layers define what information is sent and received in each step of network communications. 
+
+- 7 (application): Provides applications with the ability to access the network, including email, web browsing, file transfers, network sharing, and other services. 
+
+- 6 (Presentation): Converts application layer data into a form that can be used by servers and clients 
+
+- 5 (Session): Establishes, maintains, and tears down the network connection between two nodes, controls when each node can send data
+
+- 4 (Transport): Manages reliable communications and error checking 
+
+- 3 (Network): Provides logical addressing of nodes so that they may be uniquely identified on the network.
+
+- 2 (Data Link): Provides physical addressing of network devices so that they may be uniquely identified on the network, organizes data into a form that can be transmitted on the media type (802.3 Ethernet, 802.11 wireless, and others)
+
+- 1 (Physical): Defines the physical network standards, including the actual transmission of data on the media. 
+
+The OSI model provides a single frame of reference for networking professionals, developers, and manufacturers. In addition, the OSI model is a framework for the development of network protocols. Modern internal networks today use TCP/IP. 
+
+# The TCP/IP Suite 
+Today, all networks and internet use the TCP/IP protocol suite. TCP/IP governs the flow of traffic among network nodes on internal networks and the internet. The TCP/IP stack combines functions of the seven layers of the OSI model into four layers. 
+
+- 4 (Application): Provides access to network resources, common protocols: http, https, ftp, smtp, pop3, imap, dns, tftp, snmp
+
+- 3 (Transport): Manages reliable communications, common protocols: TCP and UDP
+
+- 2 (Internet): Governs the movement of data between the source and destination, including IP addresses, common protocols are IP, icmp, igmp, arp, rarp 
+
+- 1 (Network Access): Transmits data on the network based on the network type, such as Ethernet 
+
+For port numbers, recall that computers use numbers as identifiers, and humans use names. A human interprets the File Transfer Protocol as a protocol that manages file transfers, a computer cannot understand those words, so it uses a port number to represent the protocol. The FTP services uses port 21 as its identifier. Port numbers are associated with specific transport layer protocols. 
+
+- FTP: port 21 protocol tcp 
+- FTP: port 21 protocol tcp 
+- FTP: port 21 protocol tcp 
+- FTP: port 21 protocol tcp 
