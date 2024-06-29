@@ -100,4 +100,75 @@ Modern servers will likely exceed both of these requirements, and therefore a GP
 Older servers may be configured with the MBR if their drive space is more limited or they need fewer partitions. MBR cannot manage more than 2 TB of storage space. 
 
 # Partition and Volume Management 
+When disks are managed by the MBR, you have two types of partitions to select from. The first type is a primary partition. The system bots up off of primary partitions. Alternatively, the drive can be configured with a single extended partition, which itself can then be subdivided into logical partitions. Recall that MBR can only recognize a total of four partitions (up to three primary partitions and one extended partition). 
+
+For basic and dynamic disks in Windows OS, once the OS is deployed, additional partitions may be created. Windows Server uses two different methods of organizing storage: Basic Diss and Dynamic Disks. By default, Windows uses the Basic Disk configuration, even though Dynamic Disk configurations are more flexible 
+
+Dynamic disk attributes:
+
+- Manages simple, spanned, striped (RAID 0), mirrored (RAID 1), and striped with parity (RAID 5) volumes. 
+
+- Simple and spanned volumes may be expanded to include more storage capacity. 
+
+- Mirrored and RAID 5 configurations can be repaired after a failure. 
+
+Note: Basic and Dynamic Disk configurations are specific to Windows. Microsoft uses the term "partition" for disk divisions with traditional basic disk partitioning. Microsoft uses the name "volume" for disk divisions with the Dynamic Disk configuration option. 
+
+Note: MBR and GPT tables can each be used with either Basic or dynamic disk configurations. 
+
+LVM in Linux is more flexible than traditional partitioning and allows admins to manage storage capacity more easily. LVM organizes storage into three layers: physical volumes (PVs), volume groups (VGs), and logical volumes (LVs), and permits increasing or decreasing storage space within those layers. 
+
+PVs are the lowest layer of LVM. This layer represents the actually HDDs physically installed in the server. These drives do not have to be identical or contain the same capacity. 
+
+VGs represents the aggregation of capacity from one or more physical volumes. This combined capacity represents the total storage space available to LVM.
+
+LVs is the top layer of LVM, consists of one or more VGs. The LVs are then formatted with a file system such as ext4 or XFS, and available as storage for the Linux system and users. 
+
+The most significant benefit of LVM is its flexibility. To increase storage, an administrator adds a physical disk (PV), adds its storage capacity to the VG, and then extends the size of the LV. The admin modifies the storage without rebooting the server or any repartitioning. Such an extension of storage space is accomplished very quickly with almost no downtime.  
+
+# Partition Strategies 
+There are some common strategies for managing storage space on Windows and Linux servers. These strategies vary depending on the purpose of the server. 
+
+For Windows Guidelines, the C: drive is usually reserved for the OS and applications. It is large enough for the OS, applications, pagefile, and updates installed through the server's lifecycle. Sufficient space for Event Viewer log files must also be considered. The NTFS file system is used for security (permissions) and stability. 
+
+The D: drive is usually reserved for data. If performance is a concern, the D: drive may be a second physical HDD. This partition is large enough to support the amount and type of data stored, the file system is NTFS for security and stability. 
+
+Linux servers often have a significantly more complex partition scheme than Windows servers do. The root of the file system, which is depicted with a /, usually consumes one partition, while user home directories and system log files are stored on separate partitions. Linux systems usually use a dedicated partition named "swap" for virtual memory. The file system will probably be XFS, although ext4 is a possibility.
+
+There are many possibilities for server partitions and drive formats. The final design depends on the role of the server. 
+
+For example, a Windows sysadmin has been asked to set up a file server for the sales team, which is large and expected to continue to grow. The team accesses their files frequently throughout the day, and the files are critical to business continuity. 
+
+With these requirements in mind, the sysadmin uses the Windows Disk management tool to configure three physical HDDs as Dynamic Disks. Next, the drives are associated together in a RAID 5 array, managed by Windows (software RAID). This configuration provides some speed and some fault tolerance to the server's storage.  
+
+A Linux sysadmin is deploying a web server. The server will host a static website that does not change much . The site is important to daily business functions, reliability is key. No standard users will access the server itself, just the website it hosts. 
+
+The administrator creates a partition for the root of the Linux file system, another partition for swap, and finally a relatively large partition for /var. The /var directory hosts log files and the files that make up the website itself. No separate partition is used for /home because no users will store data on this server.   
+
+# Filesystems 
+File systems manage data storage and retrieval on HDD partitions (or volumes). Data is broken into chunks, and each piece is labeled for ease of organization and retrieval. 
+
+File systems are OS specific, though there is some cross compatibility. There are many file system options for Windows and Linux servers. 
+
+The ext4 file system is the default for many linux distributions. The file system is stable and has existed for many years. The command to format a volume with the ext4 file system is: mkfs.ext4 /dev/sdb1
+
+The XFS file system is another common Linux file system, especially in enterprise environments. It provides high performance and stability. XFS is the default file system for RHEL8. The command to format a volume with the XFS file system is: mkfs.xfs /dev/sdb1 
+
+Sum microsystems created the ZFS file system. It is a scalable and efficient filesystem that supports very large partitions, ACL permissions, and compression. The open-source implementation of ZFS is Open-ZFS. Many Unix and Linux systems use ZFS, especially for enterprise class servers. 
+
+Windows typically uses two different file systems: new technology file system (NTFS) and resilient file system (ReFS). Older Windows versions, as well as removable media, also use file allocation table (FAT). These file systems have different attributes. 
+
+VMware developed the virtual machine file system (VMFS) to host multiple VM disk images. Each image is only writable by its own VM, but multiple servers can write to filesystem itself. This feature allows multiple VM hosts to have exclusive access to their own VM files. The entire filesystem is not locked exclusively to one VM host. 
+
+- ext4 (Linux): journaling, large drive support, extended attributes.
+
+- XFS (Linux): journaling, scalability, large file support, fast repairs, extended attributes
+
+- ZFS (Linux): Massive storage (1 TB), scalability, flexible, enterprise class management
+
+- NTFS (Windows): journaling, scalability, BitLocker
+
+- ReFS (Windows): journaling, scalability, large drive and file support, BitLocker
+
+- VMFS (ESXi): Optimized for virtual machines, multiple VMs can read/write, scalability 
 
