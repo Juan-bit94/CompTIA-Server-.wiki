@@ -230,3 +230,32 @@ Note: The SAN infrastructure is transparent to the end user. In the case of a Wi
 
 - The storage infrastructure includes the actual storage drives which are housed in separate boxes from the servers. The disk arrays consist of many HDDs, controllers, and the supporting components to connect to the SAN network. 
 
+An HBA card provides an interface between the motherboard's PCIe bus and a data bus that is usually external to the server, such as an SAN. HBA's are not typically intelligent expansion cards, but they can come with additional features, such as RAID controllers, to extend their functionality. At their most fundamental, however, they are simply bus adapters. When you purchase a server, it is likely to include the option for HBA expansion cards.
+
+Connector Types for SANs, the Fibre Channel protocol is usually implemented over fiber optic media. Connecting the server HBA cards, the SAN switches, and the storage devices requires the appropriate fiber optic ports. Common connectors are SFP and its variations, or quad small form factor pluggable. 
+
+SAN protocols, there are two primary communications protocols used to support SAN solutions. The first is Fibre Channel, and the second is Internet Small Computer Systems Interface (iSCSI). 
+
+Fibre channel, this SAN design uses Fibre Channel protocols to carry SCSI commands over fiber optic cables. This implementation requires specialized network devices. This is the most common SAN structure. 
+
+Fibre Channel is a protocol that provides block level data transfers over optical media. The fibre channel protocol carries SCSI or NVMe commands between server nodes and storage devices. Fibre Channel SANs may be organized in a point-to-point (direct) or a switched topology. The point to point design is simple but not fault tolerant or scalable. It consists of a simple connection from the server to the storage device. The advantage is scalability and multiple paths between the SAN components. The switches may optimize the data transfer traffic and provide redundancy. 
+
+Many enterprises will implement a homogeneous SAN solution from a single vendor. These SAN switches operate in native mode. The SAN vendor may provide additional proprietary software for these solutions. SANs that utilize components from different vendors have an open fabric heterogeneous design.   
+
+Fibre Channel over Ethernet (FCoE) represents a significant improvement in the SAN implementation. The FC protocol is embedded in Ethernet frames. The advantage to FCoE is in the network infrastructure, which is simplified, using the same 802.3 Ethernet-based network that the standard data network uses. There are fewer specialized devices, a single standardized Ethernet cable in the data center, and an overall lower cost. The SAN traffic uses the same path as regular network traffic. While traditional Fibre Channel may have greater performance, FCoE is rated up to 40 Gbps, which is often sufficient for most enterprises. 
+
+Connectivity in a FCoE SAN is provided by Converged Network Adapters (CNAs). These expansion cards integrate the role of a Fibre Channel HBA and a standard Ethernet NIC into a single component. 
+
+Internet Small Computers Systems Interface (iSCSI), the iSCSI  protocol is a common SAN solution for small and medium-sized organizations. It provides block communications by using SCSI commands over a traditional Ethernet network. 
+
+iSCSI implementations have a client component and a target component. The client component may be a software-based iSCSI initiator. Such software is often integrated into the server OS. It is inexpensive and relatively easy to configure. An HBA may be added to the server itself and provides a hardware solution. HBA implementations are faster, more complex, and more expensive. You'll have to evaluate whether such additional complexity and cost is worth it. 
+
+The target component is the iSCSI target. This is the storage device itself, or the target for the iSCSI connection from the initiator or HBA. 
+
+iSCSI performance relies heavily on the underlying network infrastructure. iSCSI can be implemented on a network as slow as 1 Gbps, but the recommendation for an enterprise production network is 10Gbps using either copper or fiber optic media. 
+
+The iSCSI standard also includes some ways of speeding up the data transfer, including multipathing. It is also suggested that the iSCSI network be dedicated to server to storage traffic only. Another reason to use a dedicated network is that your data is traveling in IP packets, which are susceptible to packet sniffing attacks. Data can be protected by using Internet Protocol security, but that adds an additional layer of complexity, which can negatively impact performance. 
+
+Choose iSCSI for the following: Cost is an issue, connecting many hosts to one storage target (several servers storing different data on a single storage server). , training is not available for IT staff for FCoE, less complex infrastructure.  
+
+Choose Fibre Channel: Performance is paramount, SAN components are widely distributed. 
