@@ -82,3 +82,22 @@ For remote administration, it is worth noting that most servers should be admini
 
 - Virtual Network Computing (VNC): Remote, secured connection to a GUI, used with Linux and Windows 
 
+# Configure Storage 
+Server typically have a greater storage capacity than workstations. The storage configurations for servers are also more complex, provides greater scalability, and fault tolerance. The next step includes partition management, disk configuration, and file systems. 
+
+# Volumes and Partitions 
+Volumes and partitions are the fundamental divisions of traditional HDD storage. These divisions are configured to better manage storage on servers. There are different best practices and options available between Windows Server and Linux. 
+
+# Partition Tables
+HDDs are partitioned to organize data, and the location of these partitions must be maintained. There are two different types of tables used to relate partition locations on storage disks. The older method is the Master boot record (MBR), and the newer way is the GPT. The primary difference between the two is that GPT is far more flexible and practical on modern servers. 
+
+- GPT: Supports a large number of partitions on HDD, recognizes drives that are larger than two TB
+
+- MBR: Supports only four partitions on the HDD, recognizes drives that are two TBR or smaller. 
+
+Modern servers will likely exceed both of these requirements, and therefore a GPT configuration is the best bet. Server firmware must support UEFI system configurations to utilize a GPT structure. 
+
+Older servers may be configured with the MBR if their drive space is more limited or they need fewer partitions. MBR cannot manage more than 2 TB of storage space. 
+
+# Partition and Volume Management 
+
