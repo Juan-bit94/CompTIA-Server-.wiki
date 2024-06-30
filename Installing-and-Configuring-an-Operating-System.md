@@ -438,3 +438,73 @@ Types of scripts:
 - VBS script: A script written in the VBScript language. Microsoft has deprecated VBScript language, almost always written for Windows systems. 
 
 # Comment Syntax 
+The system does not read the commented lines. These lines provide guidance, example configurations, and other information that the system doesn't need but the script user might. Comment lines are delineated by using the hash character, or #. It is a good practice to use comments extensively when creating your scripts. 
+
+# Environment Variables 
+Variables are stored values. these values are not necessarily permanent, and they may change depending on the system, who is logged in, the current date and time, or other factors. There are two types of variables
+
+- Shell variables: Shell variables are specific to a single instance of the shell.
+
+- Environment variables are systemwide. 
+
+Examples, $HOSTNAME (variable) has the systems hostname (value). Another is $USER (variable) contains the currently logged-in user (value). 
+
+Scripts can call or reference these variables. For example, a script might be written that backs up the current user's home directory. By identifying the current user by a variable, rather than by the specific username, the script will work for any logged-in user. 
+
+# Basic Script Constructs 
+Scripts are capable of specific tasks, depending on what additional information is provided to them. Constructs provide this additional information. These constructs include the following: 
+
+- Loops
+
+- Conditionals
+
+- Comparators 
+
+Loops are repeating sections of code. In bash, there are four different types of loops.
+
+- For loops: The script repeats a specific number of times.
+
+- While loop: The script repeats as long as the criteria is true. 
+
+- Until loop: The script repeats as long as the criteria is false. 
+
+- Select: The script prompts the user for a duration value. 
+
+Comparison operators (sometimes called comparators) compare values. Scripts can use these operators to filter or differentiate data. 
+
+- eq: means equal to 
+
+- ne: means not equal to 
+
+- gt: means greater than
+
+- ge: means greater than or equal to 
+
+- lt: less than 
+
+- le: less than or equal to 
+
+# Functions
+Functions are discrete sections of code within a script. The code section is named and can be called later in the script. For example, a script may create several user accounts. A function is placed at the start of the script that lists all of the various commands necessary to create and configure user accounts. 
+
+# Basic Data Types
+The basic data types include integers, strings, and arrays 
+
+Integers are whole numbers. These values are entered into a script so that comparisons or arithmetic processes can use them. 
+
+A string is a combination of one or more alphanumeric characters. These characters may have a discrete meaning, such as a name, or a numerical value, such as a quantity. 
+
+An array is a list of values that can be referenced in the script. Usually, the values are all of the same type. Arrays simplify the storage and retrieval of values in situations where the values cannot be stored as variables due to the quantity. 
+
+# Server Administration Scripting Tasks 
+There are many uses for scripts. Scripts may run during the startup or the shutdown of servers, at user login, or manually to complete administrative tasks.
+
+Some scripts executed based on the user. For example, a login script runs when a user logs in. The script customizes the user's environment, maps network drives, and automatically launches a particular application. Logout scripts execute when the user signs off. These scripts might delete temp files or copy the user's data to a network server. 
+
+Some scripts execute based on the computer. When the computer starts, a startup script runs. The script checks for updates to programs or implements a particular security configuration. Shutdown scripts execute during the shutdown process. These scripts might copy data to a network server. 
+
+Administrators may need to create multiple user accounts, as well as custom files and directories. Scripting automates this process. Imagine that a sysadmin needs to prepare a lab environment for twenty people. Each of the twenty computers in the lab needs to have the same ten user accounts, groups, and lab directories installed. One could automate this process with a script that ensures efficiency and consistency. 
+
+Administrators may write simple scripts to manage multiple services simultaneously. In the course of troubleshooting, for example, you may need to restart five different related services. You could create a script to restart each one, and you would only need to issue one command (the script name) to initiate the process. 
+
+Bootstrap protocol is a framework for quickly creating web pages in a scripted manner. It is used with HTML, pre-written JavaScript, and linking to content delivery networks. 
