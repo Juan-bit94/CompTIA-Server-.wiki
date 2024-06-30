@@ -291,4 +291,118 @@ NAT is a service on some servers and routers that substitutes the organization's
 
 For IP address management, organizations often use IP address management software to help keep track of subnets, consumed addresses, ect. 
 
-IPv6 rectifies many shortcomings of IPv4. 
+IPv6 rectifies many shortcomings of IPv4. It provides a great many additional addresses, its 128 bits in length, and includes benefits related to routing and data encryption. The addresses are displayed using hexadecimal(16 base). 
+
+IPv6 displays to know about.
+
+- ::1/128 is a loopback address, similar to 127.0.0.1 
+
+- FE80::/10 is a link-local address, similar to 169.254.0.0 
+
+- FEC, FED, FEE, and FEF is a site local address, similar to reserved IPv4 addresses 
+
+- 200:/3 is a global unicast address, internet routable, similar to public addresses 
+
+Major ISPs, mobile carriers, website hosts, and other organizations have largely moved to IPv6 for their public presence. Internal business networks and home networks have largely remained on IPv4. 
+
+# Network Identities 
+Nodes such as servers or workstations have an identity on a network. There are three different types of identities the nodes might have. 
+
+- Media Access Control (MAC): Its a physical address, example is 00:0a:97:9e:86:16
+
+- Internet Protocol (IP): Its a Logical address, example is 192.168.2.3/24
+
+- Hostname: It is a human friendly name, example is webserver03
+
+MAC addresses are examples of physical addresses. Each NIC has a unique identifier hardcoded into it. This identity is used by other nodes on the same network segment to address network communications. MAC addresses occur at layer two of the OSI model, and switches and NICs reference MAC addresses. 
+
+MAC first half identifies the device vendor, and the second half uniquely identifies the device itself. 
+
+IP addresses are examples of logical addresses. NICs are assigned an IP address by the systems admin. IP addresses occur at the layer 3 of the OSI model. Routers reference IP addresses to direct network traffic.
+
+Hostnames are user friendly computer names. The network protocols do not reference these names, but its easier for people to understand the device they are interacting with. 
+
+# IP Address Configuration
+For each of your servers, the primary identity you will have to configure is the IP address and related information.
+
+There are two methods for setting an IP configuration: the static method and the dynamic method. Be aware that servers usually have a static IP address. 
+
+The IP address configuration contains several values, including the IP address itself, the related subnet mask, the IP address of the router in the subnet, and the IP address of at least one DNS name resolution server. As a sysadmin, you need to determine a method for assigning these configurations to each server. 
+
+Static IP address configurations are accomplished manually by the admin. Admin needs to log on to the server, select appropriate tool, and then manually enter the IP address, subnet mask, IP address of the default gateway, and IP address of one or more DNS name resolution servers. 
+
+For static IP addressing, you cannot make any typographical errors, and you cannot configure the server with an IP address that is already in use on the network. Use spreadsheets to track IP address assignments for static IPs. 
+
+Static IP addressing is necessary on servers and other network devices such as routers or security appliances. The advantage of static IP addressing is that it does not change (unless deliberately reconfigured). 
+
+The dynamic IP address configuration is automatic. It relies on a server that you configure with a scope of available IP addresses. Network clients then request the use of an IP address from the scope and periodically renew their request. The configuration includes values for IP addresses, subnet masks, default gateways, and DNS servers. 
+
+The service that manages IP addresses is named Dynamic Host Configuration Protocol or DHCP service. Admin installs the DHCP service on a server and then create a DHCP scope that contains the addresses. Clients then contact the DHCP server during the boot process and requests the use of an IP address configuration from the scope. The DHCP server leases the address to the client and does not offer it to other clients. 
+
+Steps to configure a DHCP server 
+
+1. Install the DHCP service 
+
+2. Configure a scope with a range of IP addresses and a related subnet mask. 
+
+3. Configure additional options, including default gateway and one or more DNS servers.  
+
+4. Start the service so that clients can lease an IP address configuration. 
+
+Process to lease an IP address
+
+1. The client broadcasts a DHCP Discover message
+
+2. The DHCP server broadcasts a DHCP Offer message 
+
+3. The client broadcasts a DHCP Request message 
+
+4. The DHCP server broadcasts a DHCP Acknowledge message 
+
+The client configures its networking based on the information provided by the DHCP server. periodically, the client must renew the lease, letting the DHCP server know that the address is still in use and should not be given to other clients.    
+
+If the client computer fails to lease an IP address from the DHCP server for some reason, a reserved IP address will be auto generated from the Class B range 169.254.0.0/16 (APIPA). This means that the workstation will not have network connectivity. Knowing this helps with troubleshooting. 
+
+# Network Segmentation 
+Network admins divide networks into segments. The purpose is for security and performance, the segments are identified by different Network ID values in IP addresses. 
+
+For example, an admin may separate a development environment from a production environment by using segmentation. One is assigned the 192.168.1.0/24 IP range and the other is assigned 192.168.2.0/24. All hosts in a segment will have IP addresses that begin with the range, the only difference will be the host ID (last octet). 
+
+While there is no connectivity between two separate segments, the network admin can link them with a router. The router has two NICs, each connected to one of the segments. Traffic can pass from one segment to another via the router. The default gateway IP informs the sending computer of the IP address of the NIC in the router connected to the hosts segment of the network. The default gateway is the door out of the local network segment and onward to remote segments. 
+
+This allows for the separation of traffic between the two environments while allowing specific designated traffic to flow between the two networks. The router allows the admin to control what traffic may and may not pass between the segments. 
+
+VLANs allows for segmentation on a per port basis within switches. The result is that hosts on the same logical segment can be physically placed in different areas of the network. Each port in the switch is configured as a member of a particular VLAN, and then that port can only communicate with other ports that are also members of that same VLAN. 
+
+Note: Subnets are divisions of a network based on routers. VLANs are divisions of a network based on switches.
+
+# Name Resolution
+There is a mechanism for relating network resources by name and number. That mechanism is called name resolution.     
+
+Network nodes are configured with a hostname. that name is given context by including a domain name representing the host's location in a hierarchical network. For example, your company might be labeled internal and then labeled with the company name mycompany. So the network name is mycompany.internal. A host computer named compter1 has a Fully Qualified Domain Name of computer1.mycompany.internal
+
+The most fundamental approach to name resolution is the use of a text file, stored locally on each computer's HDD. The file contains a list of network resources hostnames and the IP address assigned to each of them. This file is called the host file. An entry in the host file has the following syntax: 
+
+- 192.168.1.42 dev-server   #Development server 
+
+The problem with hosts files is that they are static. If one network identity changes, either hostname or IP address, the hosts file on every computer in the network must be updated. Modern networks are too large and too dynamic for hosts files to be the primary means of name resolution. 
+
+Host files are still beneficial in certain circumstances. For example, perhaps a developer is working on a project on an isolated server. No one else needs to access the server, and because it's not yet registered on the network as a findable device, an entry for the name and IP address of the isolated server can be placed in the local hosts file on the developer's workstation.  
+
+A more dynamic, robust, and flexible system is the Domain Name System (DNS). DNS provides name resolution on the internet and internal networks. On internal networks, one or more DNS servers host a database identified by the company's network name. The DNS database contains entries for each identity on the mycompany.internal network. The entries include the node's hostname and IP address. A network with 1,000 nodes has at least 1,000 entries in the DNS database one for each node. 
+
+Most networks have at least two DNS servers that are replicas of each other for fault tolerance. DNS is an essential network service.  
+
+# Network Devices
+A system admin must be able to recognize and understand the network devices the servers are attached to. 
+
+- Switch: Layer 2 of OSI model, physical connectivity, concentrator. 
+
+- Router: Layer 3 of OSI model, logical connectivity between segments. 
+
+- Wireless Access Point: Layer 1 and 2 of OSI model, wireless connectivity, bridges wired/wireless networks.
+
+Firewalls often use IP protocol information to filter traffic. Packet filtering firewalls decide whether to pass traffic based on data contained in the packet header, such as source IP address, the destination IP address, and the port number. 
+
+
+ 
