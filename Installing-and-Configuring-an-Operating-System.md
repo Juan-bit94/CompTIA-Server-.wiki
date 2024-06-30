@@ -211,6 +211,84 @@ Today, all networks and internet use the TCP/IP protocol suite. TCP/IP governs t
 For port numbers, recall that computers use numbers as identifiers, and humans use names. A human interprets the File Transfer Protocol as a protocol that manages file transfers, a computer cannot understand those words, so it uses a port number to represent the protocol. The FTP services uses port 21 as its identifier. Port numbers are associated with specific transport layer protocols. 
 
 - FTP: port 21 protocol tcp 
-- FTP: port 21 protocol tcp 
-- FTP: port 21 protocol tcp 
-- FTP: port 21 protocol tcp 
+- SSH: port 22 protocol tcp 
+- SMTP: port 25 protocol tcp 
+- DNS: port 53 protocol tcp and udp
+- DHCP: port 67 protocol udp 
+- TFTP: port 69 protocol udp 
+- HTTP: port 80 protocol tcp 
+- POP3: port 110 protocol tcp 
+- NTP: port 123 protocol udp 
+- IMAPv4: port 143 protocol udp
+- SNMP: port 161 protocol udp 
+- HTTPS: port 443 protocol tcp 
+- RDP: port 3389 protocol tcp 
+
+It is crucial to be able to recognize standard port numbers. These numbers are used when configuring firewalls or displayed when interpreting log files. 
+
+# Addressing 
+Nodes are identified on TCP/IP networks by using logical addresses. Lets review basic IP address concepts. 
+
+For IPv4 addresses, the IP is located at the internet layer of the TCP/IP suite. This layer is responsible for logical addressing. The addresses were 32 bits in length, each address is divided into four fields of eight bits called octets. This results into approximately 4.3 billion IP addresses.
+
+The addresses are divided into five classes: A B C D and E. Class E is experimental and not used in standard networking. Class D is used for a one to many communications process called multi-casting. Classes A B C are used in standard networking. 
+
+The difference between the three standard classes is the number of available networks compared to the number of possible hosts per network. 
+
+- Class A: number of networks is 126 and number of hosts is 16,777,214
+
+- Class B: number of networks is 16,384 and the number of hosts is 65,534
+
+- Class C: number of networks is 2,097,152 and the number of hosts is 254
+
+The first octets identify to which class a given IP address belongs by default. 
+
+- Class A: range is 1 to 126
+
+- Class B: range is 128 to 191 
+
+- Class C: range is 192 to 223 
+
+- Class D: range is 224 to 239 
+
+- Class E: range is 240 to 255  
+
+Each identity on the internet such as email server, email clients, web servers and so on must have a unique IP address. To make IP address utilization more efficient, a range of class A to C are reserved for use on internal networks. 
+
+- Class A: Reserved IP address range is 10.0.0.0 to 10.255.255.255
+
+- Class B: Reserved IP address range is 172.16.0.0 to 172.31.255.255
+
+- Class c: Reserved IP address range is 192.168.0.0 to 192.168.255.255
+
+There are two additional IP addresses you should also recognize 
+
+- Loopback address: 127.0.0.1 is for network troubleshooting, IP address refers to the computer itself. 
+
+- Automatic Private IP Address (APIPA): 169.254.0.0 is a self assigned address when the client fails to lease an address from a DHCP server. 
+
+IPv4 addresses are divided into two portions: the network identifier and the host identifier. Class A B C have defined default divisions between the network ID and Host ID. 
+
+- Class A: First octet is the network ID, remaining three octets are Host ID. 
+
+- Class B: First two octets is the network ID, remaining two octets are Host ID. 
+
+- Class V: First three octet is the network ID, remaining octet is Host ID. 
+
+For example, if a host has an IPv4 address of 192.168.2.200 and a subnet mask of 255.255.255.0, then the network ID is 192.168.2.0 and the host ID is 0.0.0.200
+
+A second value, called the default subnet mask identifies which part of the IPv4 address is the network ID and which is the host ID. 
+
+- Class A: mask 255.0.0.0 and its bit count notation is /8 (represents first octet)
+
+- Class B: mask 255.255.0.0 and its bit count notation is /16 (represents first two octet)
+
+- Class B: mask 255.255.255.0 and its bit count notation is /24 (represents three octet)
+
+For network address translation, since reserved IP address are used inside company networks, it means that they are not routable on the public internet. If a workstation or server with a reserved IP tried to access a public webserver, internet routers would refuse the packets. Machines on the internal network can access the public internet via a NAT
+
+NAT is a service on some servers and routers that substitutes the organization's single public IP address for any traffic originating from or addressed to internal devices that have reserved IP addresses. The network connection originates with the NAT device, and the internal resources behind the NAT device are hidden. 
+
+For IP address management, organizations often use IP address management software to help keep track of subnets, consumed addresses, ect. 
+
+IPv6 rectifies many shortcomings of IPv4. 
