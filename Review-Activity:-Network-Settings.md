@@ -1,16 +1,22 @@
 1. what are the seven layers of the OSI model?
 
-- physical, data-link, network, transportation, session, presentation, and application.
+- physical, data-link, network, transport, session, presentation, and application.
 
 2. What are the four layers of the TCP/IP stack?
 
-- data-link, network, transportation, and application.  
+- network access, Internet, transport, and application.  
 
 3. List the Class A, B, and C reserved IP address ranges
 
-4. List the loopback address and the Automatic Priviate IP Address range
+- Class A: 10.0.0.0 to 10.255.255.255
 
-- Loopback is 127.0.0.1 and APIPA range is 
+- Class B: 172.16.0.0 to 172.31.255.255
+
+- Class C: 192.168.0.0 to 192.168.255.255
+
+4. List the loopback address and the Automatic Private IP Address range
+
+- Loopback is 127.0.0.1 and APIPA range is 169.254.0.0
 
 5. What are the three identities a network node has?
 
