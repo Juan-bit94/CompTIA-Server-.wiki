@@ -14,3 +14,5 @@
 6 (Configuring Storage Management) 
 
 7 (Installing and Configuring an Operating System) 
+
+8 (troubleshooting OS, Application, and Network Configurations) 
