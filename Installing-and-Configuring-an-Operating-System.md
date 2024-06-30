@@ -404,5 +404,6 @@ A system admin must be able to recognize and understand the network devices the 
 
 Firewalls often use IP protocol information to filter traffic. Packet filtering firewalls decide whether to pass traffic based on data contained in the packet header, such as source IP address, the destination IP address, and the port number. 
 
-
+# Use Scripts to Configure Servers
+Scripting provides fast, consistent, and automated configurations, or reporting. Scripts are useful for tasks that repeat frequently. There are several scripting languages to be aware of, including Windows PowerShell and bash (for Unix/linux systems).   
  
