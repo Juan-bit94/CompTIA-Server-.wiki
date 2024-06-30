@@ -406,4 +406,35 @@ Firewalls often use IP protocol information to filter traffic. Packet filtering 
 
 # Use Scripts to Configure Servers
 Scripting provides fast, consistent, and automated configurations, or reporting. Scripts are useful for tasks that repeat frequently. There are several scripting languages to be aware of, including Windows PowerShell and bash (for Unix/linux systems).   
- 
+
+# What are scripts?
+Scripts are text files containing one or more system commands and various system calls used to automate and simplify admin tasks. 
+
+Basic script utilization 
+
+1. The administrator writes commands into a text file. 
+
+2. The text file is given the executable permission so that the system processes the file rather than reading it. 
+
+3. The administrator executes the script manually or schedules it to be executed automatically by the system. 
+
+4. The system reads and follows the commands contained in the script and the script completes.
+
+The advantages of scripts is that its consistent, fast, and can be scheduled. For example, one commonly scripted task for admin is data backup. Backups often run in the middle of the night, when files are not likely to be open or in use. To avoid executing the script manually, use a utility such as cron (linux) or task scheduler (windows) to automatically run the script at whatever time you wish. 
+
+Additionally, scripts can accomplish different tasks based on user input or discovered results. Initially, scripts are simple, but their functionality can be significantly extended by using variables, constructs, and data types. For example, a basic script might check a directory. If the directory is empty, the script deletes the directory. If the directory contains files, the script backs up the directory. The script adapts its functionality based on whether the directory has continents.  
+
+# Shell Languages
+Scripts are written using a shell language. The shell is the server's command-line environment. The default shell for Linux is bash. Windows has two shells: cmd.exe and PowerShell, the latter is more emphasized. As a general rule, a script written for one shell will not be understood by another shell. The system must have the appropriate shell installed to process the script. 
+
+Types of scripts:
+
+- Batch file: A series of commands, usually based on MS-DOS, that execute with limited additional functionality. 
+
+- Bash script: A script written in bash language that contains commands, variables, constructs, and other components. Bash scripts are almost always written for Linux systems.  
+
+- PowerShell script: A script written in the PowerShell language that contains cmdlets (PowerShell commands), variables, constructs, and other components. PowerShell scripts are almost always written for Windows systems. 
+
+- VBS script: A script written in the VBScript language. Microsoft has deprecated VBScript language, almost always written for Windows systems. 
+
+# Comment Syntax 
