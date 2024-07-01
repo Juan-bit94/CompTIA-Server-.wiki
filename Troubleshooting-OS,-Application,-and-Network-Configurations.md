@@ -212,4 +212,34 @@ The reload process:
 
 Snapshots are a copy of a system's configuration at a given point in time. The system can later be reverted to that documented configuration, often reversing changes that might have occurred. Windows snapshots may be scheduled, taken by the OS before significant configuration changes, or manually recorded before an administrator alters settings on the server. Virtualization software can also take snapshots of VMs, allowing you to roll a VM back to an earlier state. 
 
- 
+# Troubleshoot Network Configurations 
+Network troubleshooting varies significantly from troubleshooting server OS and application issues. There are more variables and you may not have access to all of the network resources and nodes. 
+
+Note: Some IT departments have a split between the role of systems administrator (server admin) and network administrator (network admin). A sysadmin may have to pass off some troubleshooting to members of the network admin group. 
+
+Begin troubleshooting by determining whether the issue is internal or external. Internal problems are wholly encompassed inside your network. You have an internal client machine using the internal network to access an internal server. External issues usually involve issues accessing the internet.  
+
+# External Issues 
+You may find that your client computers and servers have trouble accessing internet resources. Perhaps users cannot browse web pages or send/receive email. Even more troublesome, they cannot access cloud-based resources. With the prevalence of cloud computing, a great many resources that users need must be accessible over the internet. Many organizations host some or all of their internal services in  the cloud. The internet connection is the pipe used to access those resources. 
+
+Recall that the service provider may have issues, including cable failure or other outages. Some common causes for no internet connectivity are improper IP configuration component failures, firewall misconfiguration, DNS failure, misconfigured edge router, failure of service provider, and bad cables.  
+
+# Internal Issues 
+Troubleshooting internal network issues may be a little easier, since your organization has direct control of the environment. Troubleshooting involves ensuring that physical connectivity is available, client, and server configurations are correct, switch and router settings are correct, and IP addressing and name resolution are working. 
+
+Common causes for resource unavailable are many such as Improper IPv4 or IPv6 configuration due to a DHCP misconfiguration or failure, Improper IPv4 or IPv6 configuration due to a static IP assignment mistake, VLAN misconfiguration, Network port security misconfigured at the switch, Cable failure, Firewall misconfiguration, NIC misconfiguration, DNS failure, DNS/host file misconfiguration.
+
+Common causes for receiving incorrect or no DHCP information are DHCP service failure or disabled, DHCP service misconfiguration, DHCP server out of IP addresses, DHCP server not authorized in Active Directory, DHCP server on the other side of router from clients. 
+
+Common causes for ping failures are "Destination host unreachable" is usually a misconfiguration of the ping sender. "Unknown host" may be a name resolution issue "Timeout" is usually a misconfiguration of the ping destination. 
+
+Common causes for unable to reach remote subnets are router misconfigured, OS route tables misconfigured, and router failure   
+
+Common causes for failed name resolution are improper IPv4 or IPv6 configuration, misconfigured or failed DNS, misconfigured hosts file, DNS server failure, Unknown host.
+
+# Network Troubleshooting Tools 
+There are many useful tools for troubleshooting network connectivity. Most of these tools are command line commands that display configurations or send test messages. 
+
+It is usually best to verify physical connectivity before using software tools. 
+
+  
