@@ -123,5 +123,93 @@ Windows usually configures the firewall automatically when you add a new network
 The Linux firewall may also be manually configured to permit or deny specific traffic. You can identify that traffic by name or by port number as well.   
 
 # Manage Patches 
+OS and application patches may be subject to your organization's change management processes. In general, however, the process for managing patches look like this
+
+1. Identify applicable patches. 
+
+2. Download and deploy patches to test systems.
+
+3. Verify functionality of test systems. 
+
+4. Deploy patches to destination systems. 
+
+Patch management may be automated. For example, Microsoft provides a free online service for updating the OS and many Microsoft applications. In most business settings, administrators configure a Windows Server Update Service (WSUS) server to manage the patching process, including approval, staged deployments, and reporting. 
+
+In some cases, it is possible to uninstall or remove the patch. If that's not possible, it may be necessary to roll the system back to a restore point before the patch was applied. 
+
+You may wish to schedule server reboots regularly. Doing so may free up memory from poorly written applications or kill processes that did not shut down correctly. Consider adding scheduled reboots to your patch management process. Most patches require that the system be rebooted to complete anyway. 
+
+# Manage Software Packages 
+Software applications may be delivered as executable installers or as packages. Packages contain everything needed to deploy the applications: metadata, executables, scripts, and application descriptors. Package managers install, update, uninstall, and inventory software on the system. 
+
+The Microsoft installer Service manages .msi packages. Linux distributions derived from Red Hat Linux use the Red Hat Package Manager (RPM) or the Yellowdog Update Modified (YUM) package manager. Debian Linux derived distros use dpkg or advanced package tool (APT) to manage software. 
+
+The following commands can be used on a Red Hat derived Linux server to manage software:
+
+- to install software: rpm -ivh software.rpm
+
+- to remove software: rpm -evh software.rpm
+
+- to redirect a list all installed packages to a file named sw-inventory.txt: rpm -qa > sw-inventory.txt
+
+- to display information on installed Apache web server software: rpm -qi apache 
+
+Note: Red hat derived distributions use software packages with a .rpm file extension 
+
+The YUM package manager can also be used on Red Hat derived distributions. To redirect a list of all installed packages to a file named software.txt:
+
+- yum list installed > software.txt
+
+The following commands can be used on a Debian derived Linux server to manage software:
+
+- to install software: apt install software-package 
+
+- to uninstall software: apt remove software-package 
+
+- to display all installed packages: apt list --installed 
+
+Note: Debian derived distributions use software packages with a .deb file extension. 
+
+Check the Windows Applications and Features console for installed software. Software, roles, and features may be displayed in multiple places.
+
+# Manage Time Services 
+Servers (and workstations) usually synchronize their time from a central network source, however, to ensure that they all agree on exactly what the current time is, you need a way to manage that. 
+
+Time agreement is essential in a network environment. Some services, such as the Kerberos authentication service, use timestamps to ensure that authentication attempts are legitimate. Other network tasks, like scheduled backups or reboots, need to be carefully managed to ensure availability. 
+
+The Network Time Protocol (NTP) manages time synchronization. NTP uses a client/server model that designates a time source for all other systems in the network agree to use. That time source synchronizes its time with external time services.  
+
+# Configure Recovery 
+OS recovery options are essential if a patch or other configuration change renders the server nonfunctional. 
+
+Windows Server includes Safe Mode to boot the server with nothing but the essential OS components. It bypasses device drivers and services to give you access to the bare bones system. 
+
+For example, what if you deployed a new device driver for your server's video card, but you accidentally installed the incorrect driver? Now when the system boots, the GUI interface fails to appear, so you cannot reverse your changes. You would boot into Safe Mode, which does not load the third party video driver, and configure the system with a different driver. Safe mode is also used for performing virus scans. 
+
+The Linux single-user mode is similar to Safe Mode. It loads the OS with minimal drivers and services, and it permits only the root user account to authenticate. The root user corrects the misconfiguration that caused startup problems on the server. 
+
+In some cases, you have no option but to reload or reinstall the OS. This task tends to be cumbersome. You may have an automated method for installing OSs, such as imaging. You may also have automated systems for configuring the server, such as Group Policy, Ansible, or Chef. Finally, you might also use automated patch management. Even with all of this automation, the process of rebuilding a server can be very time consuming. You also need to restore any user data that was stored on the server. 
+
+While reloading the OS, reconfiguring it, and restoring user data might be necessary and reliable, it should not be your first choice in most instances. 
+
+The reload process:
+
+1. Wipe old OS
+
+2. Deploy new OS
+
+3. Install applications. 
+
+4. Install patches
+
+5. Manage configurations
+
+6. Restore user data
+
+7. Test
+
+8. Return to service 
+
+Snapshots are a copy of a system's configuration at a given point in time. The system can later be reverted to that documented configuration, often reversing changes that might have occurred. Windows snapshots may be scheduled, taken by the OS before significant configuration changes, or manually recorded before an administrator alters settings on the server. Virtualization software can also take snapshots of VMs, allowing you to roll a VM back to an earlier state. 
 
  
