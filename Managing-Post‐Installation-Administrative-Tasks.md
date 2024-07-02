@@ -1,0 +1,227 @@
+# Introduction 
+Post-installation administrative tasks are essential to the performance, utility, and security of servers. These tasks are governed by good administrative practices, proper service configuration, and server hardening. 
+
+# Objectives 
+- Understand secure administration practices 
+
+- Configure services
+
+- Configure server hardening 
+
+# Understand Secure Administration Practices 
+Secure administration begins with managing user identities, which are represented by user accounts and typically proven via passwords. The passwords are governed by password policies. Groups represents collections of users that have similar security requirements, such as access to particular files, folders, printers, and other resources. Windows and Linux users, groups , and permissions are managed efferently from each other. 
+
+# Managing Users and Groups 
+One of the most fundamental concepts of system administration is user accounts. Users must identify themselves to the system so that it can configure security settings and user preferences. Once the system knows who you are, it knows that you should and should not be allowed to do. The management of user accounts is directly related to access control through permissions. 
+
+Most sysadmins who work with Windows Server use the GUI. To create a local user account, open the local users and groups console. One way to access this console is from the Computer Management console. You can configure a user name and other settings in the user account. This console is also where you set the local user account password. 
+
+Note: For networks larger than ten users, Microsoft recommends a centralized approach to managing users. This AD approach centralizes the user accounts to a database so that any modifications to them occurs in one place. Local user accounts, such as those discussed above, are stored only on the individual server where they are created, and they only have access to that server's resources.   
+
+Linux servers are usually managed from the command line. There are three Linux commands to keep in mind for managing user accounts. 
+
+- useradd: This command creates a new local user
+
+- usermod: This command modifies an existing local user. 
+
+- userdel: This deletes an existing local user. 
+
+Note: Some Linux distros rely on the adduser command to create local user accounts. You may need to use one command or the other, depending on your distribution. 
+
+Managing user accounts and their access to resources, such as files and folders, is cumbersome in large networks. By using group accounts, admin can associate many users with similar security or organizational requirements into a single unit and then just manage that unit. 
+
+Imagine if your company purchased a print device for all 100 members of the Sales department to use. Without groups, you would have to grant each of the 100 user accounts access to the printer individually. 
+
+You use the same console to create groups in Windows Server that you used to create users. You can configure settings, such as group name, description, and members. You can create a new local group account in the Local Users and Groups console on Windows Server. 
+
+You use three commands to manage groups that are similar to user management commands, for Linux distros. 
+
+- groupadd: This command creates a new local group
+
+- groupmod: This command modifies an existing local group
+
+- groupdel: This command deletes an existing local group.  
+
+Adding a user to a group in Linux is considered to be a modification of the user. The command to add the user01 user account to the Sales group is: usermod -aG Sales user01 
+
+Note: Recall that you can use man usermod to display an explanation of the available command options. In this case, the options are -aG (remember that these are case sensitive)
+
+Note: Users can be members of multiple groups in both Windows and Linux. This feature is useful, but it can make troubleshooting permissions issues more challenging. 
+
+The management of user accounts and groups is a great example of administrative delegation. In may cases, junior IT staff members are given a specific area of responsibility, such as account management. Rather than grant them full privileges, such as with the Linux root user account of the Windows Domain Administrator account, it is better to delegate the specific level of access required, no more and no less. If the administrator should only be able to manage accounts, then there is no reason to grant them privileges to manage DNS configurations. 
+
+# Password Policies
+It seems as though passwords have always been a challenge for sysadmins to manage. Users do not understand that they really are the targets of a great many attacks and that they are responsible for business security. Users often seem to spend a lot of time thinking about how to circumvent password polices. 
+
+Here are the standard password guidelines 
+
+- Complexity: Use a combination of words, letters (upper and lower case), numbers, and special characters.
+
+- Passphrases: Use passphrases rather than passwords.
+
+- Acronyms: Use the first letters of a common phrase. "To be or not to be" becomes "2B0n2b"
+
+- Password length: Use 8 - 14 characters for standard user passwords. 
+
+- Account lockouts: Set lockouts for failed login attempts
+
+- Use MFA
+
+- Audit passwords: Test passwords with password auditing tools
+
+- Privileged accounts: Change the passwords of privileged accounts when an IT employee leaves the company.
+
+- If your password policy is too long or too strict, users will write down their passwords  
+
+Do not's guidelines 
+
+- Do not use personally recognizable values, such as birth dates or names.
+
+- Do not use common words found in the dictionary. 
+
+- Do not use combinations of adjacent keyboard keys, such as 1234 or qwerty 
+
+- Do not use the same password on multiple sites or for work and home accounts. 
+
+There are many threats to user passwords. Again, this is a fact that users often don't accept. They simply don't believe that their passwords or identities are essential enough to be of interest to hackers.
+
+Hackers will not always use technology to defeat passwords. They will also use social engineering. Social engineering manipulates people into giving up confidential information that they would not normally expose.  For example, have you ever seen the quizzes on social media that say something like "let's compare notes!"
+
+Here are some common password attacks
+
+- Dictionary attacks: Software that encrypts ad attempts to use simple or common dictionary words or words that are easily associated with you personally (such as birth dates)
+
+- Brute force attacks: Attempts to use random strings of characters. 
+
+- Password stuffing: The use of authentication credentials from one site against other sites. This vulnerability works because users often use the same name/password combinations with multiple sites. 
+
+Password attacks start with word lists, common words or strings of text that contain potential passwords. However, these word lists can be edited to add information the attacker has explicitly learned about the target (birth date, family, and more). Such edits significantly increase the efficiency of the attack. 
+
+You can manage password auditing by using the available password cracking utilities, such as Cain and Able, John the Ripper, Rainbow Crack, and others. Some of these tools are specific to Windows or Linux. You can place password hashes into the tools and let them attempt to crack the passwords. 
+
+The best place to begin might be to download the Kali Linux distribution, which comes with a great many security tools preinstalled. You can run Kali in a VM, and there are many tutorials online for it. 
+
+# Enforcing Password Policies 
+Both Windows and Linux provide ways to enforce your organization's password policies. Windows relies on local security policies, while Linux uses Pluggable Authentication Modules (PAM). 
+
+Microsoft Windows Server has multiple methods for managing passwords. First, you can configure password policies for local user accounts. Second, you can set password policies that apply to all user accounts in the AD domain. Finally, you can use Fine-Grained Password Policies to manage passwords on a per-group basis in an AD environment. 
+
+Local security policies, including password settings, apply only to the individual machine where they are configured. Locally managed settings are a challenge in business environments because they are set on each workstation or server manually. If you have 100 servers, you would have to configure the policies on each of them. This isn't time efficient of consistent.  
+
+Active Directory (AD) uses Group Policy to configure thousands of different settings on the computers in the AD domain. Domain admins can use the Default Domain Policy to define a single password policy for all user accounts in the domain. 
+
+Note: The interface in AD Group Policy for managing passwords is similar to that of the Local Security Policies. The primary difference is that the AD Group Policy settings apply to all users in the domain, and the Local Security Policy settings apply only to the users on that specific computer. 
+
+Windows uses Fine-Grained Password policies to permit domain admins to configure different password policies for various AD users or global groups. For example, the Finance department may have a more stringent password policy than the Sales department. Fine Grained Password policies are not enforced through Group Policy. 
+
+In the past, Linux systems used the /etc/login.defs file to define password settings. While this file usually still exists on modern Linux distributions, it is ignored in favor of the settings found in PAM. The PAM configuration file is edited to enforce password requirements.  
+
+- Red Hat distros: The PAM configuration file can be found in /etc/pam.d/system-auth 
+
+- Debian distros: The PAM configuration file can be found in /etc/pam.d/common-password 
+
+For example, the PAM configuration file in Red Hat can be edited with the following information to define an eight-character password: authconfig --passminlen=8 --update 
+
+Note: Depending on your Linux disribution, you may be able to test the quality of your password by using the pwscore command. 
+
+# Multifactor Authentication 
+One of the strongest ways to supplement authentication security is MFA. 
+
+Initially, authentication consisted of three factors:
+
+- What you know (password)
+
+- What you have (token or smart card)
+
+- Who you are (biometrics such as a fingerprint)
+
+MFA consists of at least two of these authentication factors. Modern MFA implementations offer a great many additional options including the following: 
+
+- Codes generated by apps
+
+- USB or other storage devices
+
+- Certificates 
+
+- GPS location
+
+- Codes sent to an email address or a text number 
+
+- Facial recognition, retinal scans, fingerprints
+
+- Personal security questions
+
+- Time limitations for authentication codes
+
+# Single Sign-on 
+Single sign on permits authentication against a single authentication source, such as Microsoft AD, which is then accepted by other sources. 
+
+For example, an employee authenticates at 8 am to AD. The employee then connects to a file server (which accepts AD authentication) and prints a document (the print server accepts the AD authentication). The user also connects to a Microsoft Exchange email server (which accepts the AD authentication). Finally, the user queries a Microsoft SQL Server database (which accepts the AD authentication). The user only had to enter their name and password once, and they were authorized to access a wide variety of resources. Without SSO, they would have to enter a name and password to use each service. 
+
+# Access Controls 
+One of the ways to manage security is to use segregation or separation of duties. For example, you could grant one administrator the ability to backup system data, and a different administrator the ability to restore system data. Such a separation helps with accountability.
+
+With role-based access controls, the administrator defines specific roles and assigns these roles to users. When a user attempts to access a resource, their role determines their level of access.  
+
+For example, a user account assigned to the Finance department will be configured with a finance label. The label is checked when the user attempts to access a resource. If the user's label reads something other than finance, access is denied. 
+
+Rule-based access controls permit the admin to define a list of rues (for files and folders, these rules are permissions). When a user attempts to access a resource, rules determine their level of access.  
+
+For example, to access a finance resource, such as a payroll application, the user may be required to be logged on to a workstation assigned to the Finance department. A connection from a Sales workstation would be refused. 
+
+Scope-based access controls are commonly used with external applications to control their level of access to resources. Applications may be permitted to manage files, including backup, deduplication, and archiving functions. Users may be given a scope of access to permit the ability to view or modify content depending on the application scope. 
+
+For example, applications that routinely scan directories may be limited to certain files. One such application is Microsoft's Data Deduplication feature. 
+
+Permissions utilize the user's authenticated credentials. The user's credentials are then compared to ACLs or file properties that define a level of access for that identity. Access is controlled at the file level with local or standard permissions and at the network level with shared or NFS permissions. 
+
+Windows local file and folder permissions are called NTFS permissions. Linux permissions are referred to as standard permissions. 
+
+Windows NTFS permissions are an attribute of the files and folders. These permissions control access to the resource whether the user is logged in to the system locally or accessing it from across the network. NTFS permissions for a file or a folder can be assigned to as many users and group as you wish. 
+
+Permissions can be granted to individual users, but it is usually more efficient to assign access to groups of users. Doing so is a Microsoft best practice. If a user is a member of multiple groups, the user's level of access to a file or folder will be the cumulative or most permissive of all the NTFS permissions assigned to the group. 
+
+Windows uses Share permissions to control user access to network resources. these permissions control access to folders shared from network servers. Assuming that the user is granted access to the folder from across the network by the Share permissions, their access is controlled by the NTFS permissions. If a user is a member of multiple groups, their level of access is the cumulative or most permissive of all the Share permissions assigned to the group. 
+
+If there is a conflict between the NTFS and Share permissions as to the user's level of access, Windows grants the least permissive of the two as the effective permissions. 
+
+Linux permissions are applied to files and directories. You can assign permissions to three identities: one user (owner), one group, and everyone else (others). 
+
+- u: This identity refers to user (sometimes referred to as owner)
+
+- g: This identity refers to group 
+
+- o: This identity refers to others (any ID that is not the user or the group)
+
+There are three levels of access for Linux permissions: read, write, and execute.
+
+Depending on the GUI your chosen Linux distro uses, you can set permissions in the files or folder's properties. At the command line, you will use the chmod command to configure permissions.
+
+There are two methods for using chmod, absolute mode, and symbolic mode. Absolute mode uses octal values, and symbolic mode uses abbreviations 
+
+- Read: This permission uses r abbreviation and 4 for octal value.
+
+- Write: This permission uses w abbreviation and 2 for octal value. 
+
+- Execute: This permission uses x abbreviation and 1 for octal value.
+
+Absolute mode example 1: to grant the user rwx, the group rw, and others no access to file1.txt, issue the following command.: chmod 760 file1.txt
+
+Absolute mode example 2: to grant user r, the group r, and all others no access to file1/txt, issue the following command: chmod 440 file1.txt 
+
+Absolute mode example 3: to grant the user rw, the group read-only, and others read only to file1.txt, issue the following command: chmod 644 file1.txt
+
+Symbolic mode example 1: To grant the user rwx, the group rw, and others no access to file1.txt, issue the following command: chmod u=rwx, g=rw, o= file1.txt 
+
+Symbolic mode example 2: To grant the user r, the group r, and others no access to file1.txt, issue the following command: chmod ug=r, o= file1.txt 
+
+Symbolic mode example 3: To grant the user rw, the group read-only, and others read-only to file1.txt, issue the following command: chmod u=rw, go=r file1.txt
+
+Note: Linux also uses Access Control Lists (ACLs) to manage permissions for multiple users and groups to access files and directories. 
+
+Linux directories are exported, or made available on the network, by using NFS. You can configure network access by using the /etc/exports file. Users who are allowed to connect to the directory via NFS must still satisfy the standard Linux permissions, too.  
+
+# Account Auditing 
+You can also view system log files to discover user activity and login attempts (successful and failed). Log files will also display information about deleted user accounts.
+
+Windows Server can be configured for file auditing. This auditing logs attempted access to specified folders and files and whether the access was successful or not. A folder containing confidential Human Resources files can be audited.   
