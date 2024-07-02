@@ -242,4 +242,16 @@ There are many useful tools for troubleshooting network connectivity. Most of th
 
 It is usually best to verify physical connectivity before using software tools. 
 
-  
+To verify physical connectivity check link lights on NICs and switches, confirm power supply, verify cable integrity, check appropriate cable selection. 
+
+To confirm basic IP configurations you can use tools such as ipconfig (windows), ifconfig (windows), or ip addr route (linux)  
+
+To test connectivity you can ping the destination first, ping the router second, and ping on the same subnet or nc (netcat), or use telnet. 
+
+To verify network path you can use tracerroute (linux) or tracert (windows), or nc (netcat)
+
+To update IP configurations you can use ipconfig /release, and then ipconfig /renew 
+
+To display current connections to the server you can use netstat and nbstat 
+
+To verify name resolution you can use nslookup, dig, host, and ping by hostname 
