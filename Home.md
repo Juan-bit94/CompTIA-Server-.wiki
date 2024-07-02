@@ -15,4 +15,6 @@
 
 7 (Installing and Configuring an Operating System) 
 
-8 (troubleshooting OS, Application, and Network Configurations) 
+8 (Troubleshooting OS, Application, and Network Configurations) 
+
+9 (Managing Post-Installation Administrative Tasks)
