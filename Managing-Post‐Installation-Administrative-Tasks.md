@@ -224,4 +224,22 @@ Linux directories are exported, or made available on the network, by using NFS. 
 # Account Auditing 
 You can also view system log files to discover user activity and login attempts (successful and failed). Log files will also display information about deleted user accounts.
 
-Windows Server can be configured for file auditing. This auditing logs attempted access to specified folders and files and whether the access was successful or not. A folder containing confidential Human Resources files can be audited.   
+Windows Server can be configured for file auditing. This auditing logs attempted access to specified folders and files and whether the access was successful or not. A folder containing confidential Human Resources files can be audited. Successful access by HR department members is logged, but so are failed access attempts by non-HR department members
+
+One challenging aspect of user management is group membership. You can grant access to files and folders based on group membership. It is essential to carefully control group membership and periodically verify that the appropriate users are in the correct groups. 
+
+For basic user auditing commands, it is easy to list the local users on both Windows and Linux servers. This list is useful to ensure that all accounts are legitimate and current. 
+
+Use the following PowerShell cmdlet to audit the local users on a Windows server: get-localuser
+
+Use the following command to audit the local users on Linux server: cat /etc/passwd 
+
+Use the following PowerShell cmdlet to audit the Administrators group membership in Windows: Get-ADGroupMember -Identity Administrators 
+
+Use the following commands to audit the wheel group membership in Linux: cat /etc/group | grep -i wheel 
+
+getent group wheel 
+
+You can outsource your password auditing to organizations that specialize in testing the quality of passwords. Outsourcing is much more cost effective if you attempt to audit AD user account passwords or review more than a few passwords. 
+
+  
