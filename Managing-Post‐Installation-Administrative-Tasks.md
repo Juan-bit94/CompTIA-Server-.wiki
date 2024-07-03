@@ -345,3 +345,34 @@ Windows dynamically manages the pagefile.sys file for you and grows the file as 
 Note: Some sysadmins will configure the initial size of the Windows pagefile.sys file to be the maximum allowed size of the file. The advantage of this trick is to keep Windows form having to dynamically grow the file. Instead, the file is already at its maximum size and ready for utilization. 
 
 # Data Transfers
+Data may be transferred on or off of your servers legitimately or illegitimately.
+
+Legitimate transfers occur in many ways. File sharing, such as SMB or NFS, is probably the most common way. The FTP and HTTP are also ways of moving data on and off servers. Many of these methods permit data transfers between disparate OSs. For example, HTTP transfers usually occur between Linux webservers and Windows or macOS clients. 
+
+At the command prompt, one of the most powerful Windows file transfer tools is Robocopy. It transfers entire directory trees, including permissions, attributes, and ownership. It is worth noting that Robocopy itself does not encrypt the contents of the file transfer. Robocopy syntax example: robocopy D:\data G:\information 
+
+Where D:\data is the source and G:\information is the destination. 
+
+Linux uses a tool named rsync to provide a similar file transfer process. One of the interesting attributes of rsync is that it may be configured to only transfer changed files within a directory tree, rather than all data, regardless of whether that data has changed. Rsync syntax example: rsync -azvh username@remoteserver:/archive /home 
+
+Where /archive is the remote source and /home is the local destination
+
+Linux also relies on scp to provide encrypted file transfers using SSH. The Linux command to copy a file is cp. Therefore, scp is secure copy. It uses the same encryption mechanism as SSH to guarantee file integrity and confidentiality. Scp syntax exmaple: scp username@remoteserver:foo.txt /local/archive 
+
+Where foo.txt is the remote source and /local archive is the local destination
+
+The WinSCP tool is commonly used to transfer files between Linux and Windows systems. WinSCP has an easy GUI and encrypts the contents of the file transfer. 
+
+File transfers may also be illegitimate. For example, data exfiltration describes the content copied from a server in a security breach. The corresponding term, data infiltration, describes data transferred to a server. Data exfiltration examples:  
+
+- Confidential HR files copied from the server to an attacker's laptop. 
+
+- Ransomware delivered to a file server via file transfer. 
+
+Data infiltration examples:
+
+- Data uploaded from a remote workstation, such as images uploaded by a photographer to an FTP server
+
+- Data replicated from a database. Such replication may be part of a data redundancy configuration. 
+
+- Files uploaded from a user's workstation. The files were created while the laptop was disconnected from the network and need to be stored on file server. 
