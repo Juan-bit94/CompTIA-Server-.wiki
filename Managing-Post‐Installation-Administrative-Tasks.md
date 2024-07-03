@@ -293,3 +293,53 @@ The following points describe typical server roles and which of the four major s
 Directory services may also provide configuration settings for client computers, depending on the identity of the authenticated user and the specific workstation. Microsoft AD uses Group Policy to provide configuration management based on the user and workstation identity. A computer in the Sales department, with a Sales user logged on, may be configured differently than a Marketing user's workstation. Configurations might include deployed applications, security settings, network configurations, or mapped network printers.  
 
 # Storage Management 
+Hardware performance has the most impact on your user's experience with the file server. Effective storage utilization requires fast HDDs, dedicated hardware controllers, and efficient network connectivity. 
+
+Directory connectivity relies on the network infrastructure. Efficient network connectivity is critical for access to data. Most file servers make stored data available by sharing out folders/directories. Workstations use the network to connect to these directories. Even though server storage configuration is emphasized, it is dependent on network performance.
+
+There are many tools to help manage storage effectively on servers. File servers, in particular, often need your attention. End users may not follow policies for data storage in home folders or department directories. Some services, such as databases, also perform more efficiently with specific configurations set. 
+
+Basic file servers, such as those hosting user data, can be configured with quotas to control the storage capacity that individual users consume. Also, data can be compressed, ensuring that there is sufficient storage space on the server. Finally, data deduplication can be enabled to help reduce the amount of storage capacity consumed by redundant data. 
+
+Depending on the needs of your users, you will also consider the appropriate file system. With Windows, this choice is limited to NTFS, or perhaps ReFS. On Linux systems, you will likely choose either the ext4 file system or XFS. The XFS file system is the default for RHEL, for example, and may provide significant performance and reliability improvements. 
+
+Storage Management Example 1: One typical configuration is the separation of the OS and data storage to different physical drives (not different logical partitions that share the same physical drive). The idea is to separate IO competition between the OS and applications to different drives and busses. That is a common configuration on Windows systems. So a Windows Server would have the OS on the C: drive and user data on E: drive. 
+
+Storage Management Example 2: A slightly more complex setup than the first example is to place the OS on a RAID 1 disk mirror. If one drive fails, the other still has the ability to run the OS. Data is placed on a RAID 5 disk striping with parity array, which makes more efficient use of storage space and provides fault tolerance. 
+
+Storage Management Example 3: Linux servers may use a more complex storage scheme than Windows Servers. Several partitions may be used to store specific parts of the OS. Here are some of the Linux directories that may be stored on dedicated partitions:
+
+- / -root of the filesystem
+- /home -end-user home directories 
+- /var -log files, web sites, print spool files 
+- swap - storage space for virtual memory
+
+# Virtual Memory 
+RAM and HDDs are both storage locations. Servers typically have less RAM installed than HDD. RAM is a relatively limited storage area compared to HDDs. However, RAM is also very fast and easily accessible to the processors. Because both RAM and HDDs are storage, it is possible to use them to store the same information. Specifically, HDD storage space can be used as if it were RAM. This borrowed space is called virtual memory. 
+
+If a server (or workstation) consumes all of its physical RAM, it borrows storage capacity from one or more HDDs. The upside to this feature is that the system has far more potential storage capacity for data it wants to store in RAM. The downside is that the HDD subsystem is substantially slower than RAM. 
+
+Windows virtual memory is usually a dedicated file on the C: drive that is written to as if it were RAM. Linux can use a dedicated file, but it is more common to use a dedicated partition on the hard drive. 
+
+If all the RAM's storage capacity is consumed, the system can move some data to the designated virtual memory location on the HDD (which frees up some space in RAM). If the system needs the data stored on the HDD, it can move it back and transfer some other data to the storage drive. 
+
+The above process swaps data back and forth between RAM and the HDD. The data is moved in chunks called pages. Linux refers to the use of virtual memory as swapping, and Windows calls this process paging. 
+
+Note: As a general rile, relying on virtual memory is bad. It indicates that the system does not have enough available RAM to manage its services. The real solution is to either increase the amount of RAM or decrease the server's workload. Virtual memory is a short term measure that keeps the server functioning until the underlying memory issue is resolved. 
+
+A standard server configuration question is "How much virtual memory space should be available on the HDD?". In the past, virtual memory space recommendation were 1.5-2x the quantity of RAM (so a server with 16 GB of RAM would have 24-32 GB of virtual memory space available). However, this guideline is pretty outdated. Today's systems tend to have a great deal more available memory. Furthermore, virtual memory spaces varies a great deal depending on the anticipated need. Remember, you do not want virtual memory used at all, it is an indicator that your server doesn't have enough RAM for its workload, and it slows the system. 
+
+Recommended virtual memory settings for Ubuntu Linux, consider setting the swap partition at the quantity of RAM + .5 GB. A system with 8 GB of RAM would have a swap partition of 8.5 GB 
+
+( Recommendation for virtual memory for RHEL )
+- 2 GB or less: recommended swap space (virtual memory) 2 x RAM
+
+- 2-8 GB: Equal to RAM
+
+- 8-64 GB: 4 GB or more 
+
+Windows Server uses the page file to store system crash dump information, so it should be at least as large as RAM's quantity. You will need to use the Committed Bytes Performance Monitor counter when your system is in production to see how large the dump file might be and ensure that there is sufficient space for the dump file on the partition where the pagefile.sys file exists. 
+
+Windows dynamically manages the pagefile.sys file for you and grows the file as needed to a predefined maximum size. It is usually best to let Windows manage the pagefile for you.  
+
+Note: Some sysadmins will configure the initial size of the Windows pagefile.sys file to be the maximum allowed size of the file. The advantage of this trick is to keep Windows form having to dynamically grow the file. Instead, the file is already at its maximum size and ready for utilization. 
