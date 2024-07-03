@@ -343,3 +343,5 @@ Windows Server uses the page file to store system crash dump information, so it 
 Windows dynamically manages the pagefile.sys file for you and grows the file as needed to a predefined maximum size. It is usually best to let Windows manage the pagefile for you.  
 
 Note: Some sysadmins will configure the initial size of the Windows pagefile.sys file to be the maximum allowed size of the file. The advantage of this trick is to keep Windows form having to dynamically grow the file. Instead, the file is already at its maximum size and ready for utilization. 
+
+# Data Transfers
