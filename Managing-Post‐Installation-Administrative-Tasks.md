@@ -256,39 +256,39 @@ The following points describe typical server roles and which of the four major s
 
 - General Servers: The most fundamental servers on the network are file and print servers. File servers provide a centralized storage location for business data, making it easier to secure and backup. Print servers allow for shared print devices, which is far more cost effective than managing the devices per user. Web servers are also common. Basic websites consist of relatively small files and are straightforward to host. 
 
--- File: storage for user and business data files, requires a large amount of storage capacity, redundant storage, and fast storage IO. It also requires fast network connectivity. 
+  - File: storage for user and business data files, requires a large amount of storage capacity, redundant storage, and fast storage IO. It also requires fast network connectivity. 
 
--- Print: Storage and management of print jobs during the printing process, requires adequate storage capacity, speed, and fast network connectivity. 
+  - Print: Storage and management of print jobs during the printing process, requires adequate storage capacity, speed, and fast network connectivity. 
 
--- Web: host one or more web sites, requires redundant and efficient network connectivity. 
+  - Web: host one or more web sites, requires redundant and efficient network connectivity. 
 
 - Application Servers: host major network multiuser applications. For example, an organization might have a very large customer database or a company-wide collaboration solution. 
 
--- Database: stores database files and processes queries, requires a large amount of fast storage capacity, redundancy, and high availability. It also requires sufficient processor power to handle queries. It is not usually a good idea to co locate any other services on a database server. 
+  - Database: stores database files and processes queries, requires a large amount of fast storage capacity, redundancy, and high availability. It also requires sufficient processor power to handle queries. It is not usually a good idea to co locate any other services on a database server. 
 
--- Application/Middleware: hosts middleware applications that may connect databases with web or client front-end applications. Requirements vary depending on use. 
+  - Application/Middleware: hosts middleware applications that may connect databases with web or client front-end applications. Requirements vary depending on use. 
 
--- Messaging/email: manages the transfer and storage of email within the organization and between the organization and the internet. It also requires redundant network connectivity and storage capacity. 
+  - Messaging/email: manages the transfer and storage of email within the organization and between the organization and the internet. It also requires redundant network connectivity and storage capacity. 
 
--- Network infrastructure: supports network functionality, including name resolution (DNS) and IP address management (DHCP). 
+  - Network infrastructure: supports network functionality, including name resolution (DNS) and IP address management (DHCP). 
 
---- DNS requires reliable network connectivity and redundancy, it is one of the most critical services on your network. DNS is often co-located with Microsoft AD Domain Controllers (Microsoft's directory services role). 
+    - DNS requires reliable network connectivity and redundancy, it is one of the most critical services on your network. DNS is often co-located with Microsoft AD Domain Controllers (Microsoft's directory services role). 
 
---- DHCP is a very lightweight service, requiring little in the way of hardware resources. 
+    - DHCP is a very lightweight service, requiring little in the way of hardware resources. 
 
--- VPN: provides remote access to client computers that are physically outside of the business network but need secured access to internal data. VPN servers require redundant network connectivity. This role may be played by a dedicated network appliance rather than a traditional server. 
+  - VPN: provides remote access to client computers that are physically outside of the business network but need secured access to internal data. VPN servers require redundant network connectivity. This role may be played by a dedicated network appliance rather than a traditional server. 
 
--- Collaboration: hosts sites where business units can collaborate on projects and initiatives, including document management, communications, and versioning. It requires sufficient storage for user data. 
+  - Collaboration: hosts sites where business units can collaborate on projects and initiatives, including document management, communications, and versioning. It requires sufficient storage for user data. 
 
--- VM hosts: servers whose sole purpose is to host VMs. These servers must have sufficient resources among all four of the major subsystems to support the role of the VMs deployed on them. VM hosts have a great deal of processing power, memory, redundant and fast storage, and redundant networking. Any of the other servers listed may be hosted as VMs on a VM host.
+  - VM hosts: servers whose sole purpose is to host VMs. These servers must have sufficient resources among all four of the major subsystems to support the role of the VMs deployed on them. VM hosts have a great deal of processing power, memory, redundant and fast storage, and redundant networking. Any of the other servers listed may be hosted as VMs on a VM host.
 
 - Directory Services Servers: Directory services manage the authentication and storage of user and computer accounts. Directory services provide a centralized location for administrators to create, modify, or delete the accounts. Microsoft AD is an example of a directory services.  
 
--- Directory services: hosts an authentication database to verify the identity of client computers and end users on the network. When users log in, their name and password are checked, and any limitations or configurations are applied. Directory services require redundancy and efficient network connectivity. 
+  - Directory services: hosts an authentication database to verify the identity of client computers and end users on the network. When users log in, their name and password are checked, and any limitations or configurations are applied. Directory services require redundancy and efficient network connectivity. 
 
---- User account storage: stores and organizes user accounts, making account management easier for administrators and help desk technicians. Authenticates the identity of users attempting to log on to the network. For example, user passwords are verified. 
+    - User account storage: stores and organizes user accounts, making account management easier for administrators and help desk technicians. Authenticates the identity of users attempting to log on to the network. For example, user passwords are verified. 
 
---- Computer account storage: stores and organizes computer accounts. Proves the identity of client, mobile, and server devices attempting to log on to the network. For example, Microsoft AD checks computer account passwords (in much the same way that it checks user account passwords).
+    - Computer account storage: stores and organizes computer accounts. Proves the identity of client, mobile, and server devices attempting to log on to the network. For example, Microsoft AD checks computer account passwords (in much the same way that it checks user account passwords).
 
 Directory services may also provide configuration settings for client computers, depending on the identity of the authenticated user and the specific workstation. Microsoft AD uses Group Policy to provide configuration management based on the user and workstation identity. A computer in the Sales department, with a Sales user logged on, may be configured differently than a Marketing user's workstation. Configurations might include deployed applications, security settings, network configurations, or mapped network printers.  
 
