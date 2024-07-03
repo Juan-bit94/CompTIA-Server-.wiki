@@ -256,7 +256,7 @@ The following points describe typical server roles and which of the four major s
 
 - General Servers: The most fundamental servers on the network are file and print servers. File servers provide a centralized storage location for business data, making it easier to secure and backup. Print servers allow for shared print devices, which is far more cost effective than managing the devices per user. Web servers are also common. Basic websites consist of relatively small files and are straightforward to host. 
 
--- File: storage for user and business data files, requires a large amount of storage capacity, redundant storage, and fast storage IO. It also requires fast network connectivity. 
+ - File: storage for user and business data files, requires a large amount of storage capacity, redundant storage, and fast storage IO. It also requires fast network connectivity. 
 
 -- Print: Storage and management of print jobs during the printing process, requires adequate storage capacity, speed, and fast network connectivity. 
 
