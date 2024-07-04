@@ -376,3 +376,129 @@ Data infiltration examples:
 - Data replicated from a database. Such replication may be part of a data redundancy configuration. 
 
 - Files uploaded from a user's workstation. The files were created while the laptop was disconnected from the network and need to be stored on file server. 
+
+# Administrative Interfaces
+Maintaining server functionality requires the ability to connect to the server and gather information. As you learned earlier, there are many ways of connecting to the server to issue commands or display information. 
+
+- Console: This is a direct connection, where the sysadmin stands at the server using a keyboard and mouse directly connected to the device. Console connections include KVM connectivity. 
+
+- Remote desktop: There are many ways of accessing the GUI on a remote device. Microsoft Windows uses RDP and the Remote Desktop application. Linux uses X Window forwarding and VNC, as well as RDP based connections
+
+- SSH: This is a standard tool to connect to Linux servers and network devices. It is not commonly used with Windows, but it can be added. SSH is a secure method for remotely administering your servers. 
+
+- Web interface: This may also manage Linux servers. For example, Linux Cockpit allows you to display and manage your Linux servers via a web browser. Such administration is therefore relatively universal, since the administrator only has to be working from a device that can run a web browser. SSL VPN protocols may be used to secure the connection. 
+
+Microsoft provides many administrative consoles to manage services such as AD, DNS, and DHCP. These consoles may be added to Windows 10 admin workstations, allowing sysadmins to remotely connect to and configure Windows servers. These consoles are usually the best option for Windows server configuration. 
+
+Windows admin may connect to remote servers by using Remote Desktop Service. This solution is easy in an entirely Windows network. The administrator uses a Windows client computer to remotely connect to Windows servers to make configuration changes. While SSH can be added to Windows computers, it is not native and therefore not usually the best choice. 
+
+Linux servers rely on the SSH for remote connectivity. SSH services are almost always running on Linux services, and the SSH client is installed by default. SSH is secure and convenient, especially for Linux servers without a GUI. Remote desktop clients can be added to Linux workstations for connectivity to Windows servers. 
+
+# Monitoring 
+The purpose of baselining is to document a system's performance when it is fist brought online. Continuous monitoring after that allows sysadmins to understand how a server's performance changes as the demands on it change over time. Because of this, you will usually use the same performance monitoring criteria.
+
+Microsoft Windows Server includes many performance monitoring utilities that give you real time or historical data. Sysadmins use these tools regularly to maintain the server and troubleshoot specific issues. 
+
+Here are some Windows monitoring tools
+
+- Task Manager: Real time display of running tasks, CPU, and memory load, network performance data. 
+
+- Resource Monitor: Real time display broken down into the four major subsystems
+
+- Reliability Monitor: Historical data documenting system crashes, application crashes, software installations, and updates, and system changes  
+
+The primary monitoring tools in Windows Server are Performance Monitor and Event Viewer. 
+
+Performance monitor tracks real time data, but it also records historical information for later analysis. Many categories can be tracked with Performance Monitor, and each category has many counters. It is easy to track too much information and become overwhelmed. Begin monitoring with the following counters:
+
+- Processor: % Processor time
+
+- Processor: % User time
+
+- Memory: Pages/sec
+
+- Network Interface: Transfers/sec
+
+- Physical Disk: Transfers/sec
+
+- Physical Disk: Average disk queue length 
+
+Performance monitor can also be configured to alert administrators when specific thresholds are met. For example, a file server administrator might configure a server to send an alert when the data stored on the server's HDD exceeds 80% of the drive's capacity. 
+
+Microsoft recommends that the Processor % Processor Time threshold should not exceed 80%. In other words, the processor should use less than 80% of its capacity. 
+
+Disk drive performance is usually measured as IOPS. Four common Windows Performance Monitor counters for IOPS are the following. 
+
+- Current disk queue length 
+
+- Disk reads/sec
+
+- Disk transfers/sec
+
+- Disk writes/sec
+
+If IOPS requirements are not met, service such as Microsoft SQL Server can report errors. Depending on the service, users might also notice performance problems. 
+
+The Performance tab in Task Manager displays the system uptime. 
+
+Windows Event Viewer logs system and application information, including security events, the status of services, and application events. Event Viewer has a practical filtering utility to help you gather exactly the information you need. Reviewing vent Viewer logs is a common task for both day to day system management and troubleshooting. 
+
+Here are some of the logs of interests:
+
+- Application: Logs for applications on the system
+
+- Security: Logs for security and auditing information
+
+- System: Logs for Windows related events 
+
+For Linux monitoring, assuming that you are working in the bash shell in Linux, you can use several tools to display and monitor the system's performance. 
+
+One of the most useful tools to monitor your Linux server is top. Top displays the processes on the system that are consuming the most CPU time and the most RAM. Top is dynamic and recalculates its information every few seconds. 
+
+- To organize the data by the processes consuming the most processor time, select P
+
+- To organize the data by the processes consuming the most memory, select M 
+
+The sar utility displays system performance information. It can be configured to update regularly and to repeat itself a specific number of times. 
+
+The syntax of the sar command is: sar (intervals) (repeats) 
+
+Where intervals is the refresh rate and repeats is the number of times the tool refreshes. 
+
+Example: sar - u 2 5 
+
+Displays CPU utilization information, updating every two seconds, and repeating for a total of five times. Here are other options for the sar command. 
+
+- S: Swap information 
+
+- u: CPU information 
+
+- r: Memory/RAM information 
+
+- b: I/O disk information 
+
+- n: Network information 
+
+The uptime commands displays how long the system has been up, the current number of users, and the CPU load for the last one, five, and fifteen minutes. 
+
+You have already seen information on monitoring storage in other lessons. You should recall that the df and du commands can display useful information about available and consumed storage capacity. 
+
+- df: This command displays information about used and free space. Use the -h option to display the information in a more useable, human-readable format. 
+
+- du: This command displays information about the quantity of storage space consumed by specific files and folders. Like df, you should add the -h option. 
+
+Log files in Linux OSs are a great way to discover information about your server. Linux uses rsyslog to track system and application events. By default, Linux stores log files in the /var/log directory. Linux itself, services, and applications such as Apache all use in this location. 
+
+Because log files record detailed server events, industry or governmental regulations may define how the logs are made available to systems administrators as well as auditors. 
+
+Many log file management tools, such as rsyslog and Event Viewer, are capable of centralizing logs. Such centralization makes reporting much easier. 
+
+Windows Server log files can be configured for a maximum size and further configured to overwrite the oldest events once that maximum size is reached. Many Windows administrators will manually rotate or backup log files before then. 
+
+Linux sysadmins will use tools such as logrotate to automatically archived older log files, preventing them from being overwritten or deleted and also from ballooning to immense sizes if the server begins to experience issues. 
+
+Log files may also be governed by retention rules that state how long the logs must be available. Depending on the business type, legal requirements may define your retention policies. Luckily, since older log files are probably not accessed frequently, they can be compressed, archived, and placed in offline storage. 
+
+Log shipping refers to a process that is different from log forwarding or centralization. Log shipping is used with database servers such as MYSQL or Microsoft SQL Server. The goal is to provide increased database availability by ensuring a secondary database server has the same changes as a primary. 
+
+With log shipping, changes to the primary database server that are recorded in the logs are mimicked on the secondary database server. If the primary server fails, the secondary is configured to take over with little to no downtime. 
