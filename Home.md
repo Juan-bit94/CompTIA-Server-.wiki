@@ -18,3 +18,5 @@
 8 (Troubleshooting OS, Application, and Network Configurations) 
 
 9 (Managing Post-Installation Administrative Tasks)
+
+10 (Managing Data Security) 
