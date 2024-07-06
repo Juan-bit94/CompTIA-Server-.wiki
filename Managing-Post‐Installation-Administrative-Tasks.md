@@ -502,3 +502,81 @@ Log files may also be governed by retention rules that state how long the logs m
 Log shipping refers to a process that is different from log forwarding or centralization. Log shipping is used with database servers such as MYSQL or Microsoft SQL Server. The goal is to provide increased database availability by ensuring a secondary database server has the same changes as a primary. 
 
 With log shipping, changes to the primary database server that are recorded in the logs are mimicked on the secondary database server. If the primary server fails, the secondary is configured to take over with little to no downtime. 
+
+# Configure Server Hardening 
+Server administration best practices include the proper configuration of the server from a security perspective. This concept is known as hardening, and it applies to hardware, the server OS, and applications. 
+
+# Hardware Hardening 
+Hardening means to remove services and applications from the server that aren't needed and update the necessary software. You can break the hardening process down into components. 
+
+Hardening begins with the physical server itself. First, disable any hardware components not needed by the system. Often, these settings are configured in the BIOS. These might include USB ports, devices, such as local DVD drives, or functionality, such as multiple NICs. These examples would help to prevent intruders from accessing the server locally or installing unauthorize software. 
+
+The next step is to configure the server's boot order to bypass USB devices and DVDs, ensuring the server will only boot from its own internal HDDs or via a network service, such as PXE. 
+
+Finally, configure a BIOS password. The BIOS configuration manages the ports and boot order, and so protecting those configurations with a password helps to maintain the server's security profile. 
+
+Note: Device drivers allow the OS to understand how to work with a specific hardware device's features. 
+
+# Operating System Hardening 
+Recall that the concept behind hardening is to remove what isn't needed, keep the OS up to date, and change default settings. Server hardening is one of several layers of security to better protect your data and service. 
+
+Server OSs may include certain services as part of the installation process by default. The role of that particular server, however, may not require those services. For example, an OS installation may include a web server service, which immediately makes the server available to host web sites. This is convenient if the server you're standing up is supposed to be a web server. However, if the device is supposed to be a file server instead, with no web services required, then the additional service leaves open a potential vulnerability. Hardening the server's OS means removing these types of services. 
+
+A critical part of hardening OSs is to change default settings, which vary by OS and by version. Here are some general categories of defaults to consider:
+
+Hardening includes controlling network access to the server. The firewall filters inbound and outbound traffic. By default, most firewalls deny all traffic, and then the administrator explicitly configures certain services or ports to be permitted through the firewall. 
+
+Firewall configurations vary depending on the role of the server. Webservers, for instance, will typically permit inbound port 80 and port 443 connections, while DNS servers will permit port 53. 
+
+- Default accounts should be managed. This may encompass disabling guest and administrative accounts. 
+
+- Password requirements she be configured, and single sign on or MFA should be considered. 
+
+- Servers are typically configured with a static IP address, and this IP address should be part of an isolated subnet. Most server OSs install with a dynamic IP address setting. 
+
+- Automated updates need to point to your preferred update suite and not necessarily to the default update site. 
+
+- Remote access settings for PowerShell, SSH, RDP, and other tools should be enabled or disabled according to your company's policies.
+
+- Configure logging to manage log file sizes and rotation schedules. These settings may be subject to industry or legal requirements. 
+
+- Remove Windows permissions for the Everyone group and use the Authenticated User group instead. 
+
+- Enable data encryption such as Encrypting File System (EFS), BitLocker, and LUKS. 
+
+# Application Hardening
+As noted before, the server should only have the required applications installed on it. However, many applications are modular, and you may only be using a subset of the application's functionality. Either remove or disable its unused roles or features. 
+
+For example, a database server running Microsoft SQL Server should only have the components of SQL Server required for its functionality, and the others should be removed or disabled. However, the SQL Server installation should be the latest supported version, and application patching must be managed.
+
+Following the practice of the application hardening can be difficult. It requires that the sysadmin carefully examine the server's role and understands which components of the application are required for the environment. Application hardening checklists for web servers, database servers, file servers, and so forth will vary.  
+
+# Host Security 
+Many organizations also rely o host-based intrusion detection systems (HIDS) or host based intrusion prevention systems (HIPS) to identify or prevent unauthorized data access or system configuration changes. 
+
+There are plenty of additional actions you can take as the sysadmin to secure your servers better antivirus and antimalware software should be installed. In many cases, these applications are already installed. For example, Windows Server includes antimalware software by default. 
+
+# Patching 
+Hardening relies heavily on patching at the firmware, OS, application, and device driver layers. Your organization needs a patch management process that includes identifying the necessary patches, downloading them, testing their functionality, approving their distribution, and finally deploying them to the impacted servers. 
+
+Approach patching by considering the systems layers. Begin with firmware, or patching the hardware layer. Device drivers are also managed at this layer. Next, manage OS patching. Application patching comes after the OS. 
+
+Firmware and device driver updates will typically describe any security or stability issues that they address. Vendors publish descriptions of the problems the update is designed to fix. 
+
+OS vendor, such as Microsoft and Linux, release system updates regularly. These updates address security, performance, and stability issues that have been discovered and corrected. 
+
+Note: Recall that one of the primary goals of security is availability. Ensure that patches don't have unintended consequences or downtime that might impact availability. 
+
+Like firmware, device drivers, and OSs, applications also need to be kept current. Microsoft provides patches for both end-user applications, such as Microsoft Office, and larger applications, such as Microsoft SQL Server. These patches also need to be tested to ensure there are no unexpected functionality or feature changes. 
+
+# Guidelines for Server Hardening 
+
+- Hardening servers includes removing unneeded software, features, and services. It also includes using current and patched OSs and applications. 
+
+- Carefully test device driver updates. 
+
+- Patches should be tested and applied regularly. 
+
+- Automate the patch management process. 
+
+- Security includes availability, so make sure that patches do not interrupt services. 
