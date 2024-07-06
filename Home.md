@@ -20,3 +20,5 @@
 9 (Managing Post-Installation Administrative Tasks)
 
 10 (Managing Data Security) 
+
+11 (Managing Service and Data Availability) 
