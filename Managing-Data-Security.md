@@ -163,3 +163,73 @@ One of the biggest concerns for security incidents is the exposure for PII. Iden
 - Name and so on. 
 
 Accidental disclosure of this information may constitute a crime or breach of contract. 
+
+# Troubleshoot Data Security 
+There are some standard techniques and practices for common troubleshooting situations. Sysadmins often see problems in the following areas.
+
+- Network connectivity
+
+- Connectivity to online resources, such as shared folder
+
+- Misconfigured services, permissions, ports, and applications
+
+- Data loss and data integrity
+
+- Firewall misconfiguration, including open ports
+
+- Antivirus and antimalware application misconfiguration 
+
+# General Troubleshooting
+Consider resource access, server configurations, and services when troubleshooting common issues. 
+
+Many help desk tickets and user complaints center around access to resources. Frequently, these issues are tied to permissions. In Windows, file access is managed by NTFS permissions and by Share permissions when accessing the file from across the network. In Linux, file access is controlled by standard permissions and by NFS permissions when accessing the data from across the network. Ensuring these permissions are set correctly eases many user frustrations and provides users access to the files that they need. Viruses and other malware also impact the ability of users to access resources.   
+
+Note: When configuring permissions, remember the principle of least privilege, which states that users should be granted as little access as possible while still being able to do their jobs. 
+
+Recall that Windows uses Group Policy at the local and domain levels to manage workstation and server configurations centrally. Misconfigured Group Policy settings impact firewalls, services, applications, anti-malware, and other data loss prevention configurations. 
+
+Misconfigured firewall settings may cause users to be unable to access network resources. For example, an internal web site might be made available to users to manage time off requests, but if the local host based firewall on the web server does not permit port 80/443 connections, then users will not be able to access the resource. 
+
+Firewalls may also be configured to be too open ports that are unused and should be closed expose servers to unauthorized access. Most firewalls default to closing all or most ports and requiring administrators to specifically open desired ports.
+
+Services enabled or disable additional functionality on the server. Security hardening includes disabling all services not required on the server. A service misconfiguration that disables an essential service limits the server's functionality. 
+
+The services console manages Windows services. Linux services are usually managed from the command line, often by using the systemctl command. For example, to start the SSH daemon (service), the command syntax is "systemctl start sshd"   
+
+Orphan (zombie) and rouge processes may interfere with the proper execution of new processes and consume system resources that otherwise would be dedicated to current processes. These processes can be detected in Linux by tools such as sar and top. 
+
+Here are common concerns and the possible causes:
+
+- File integrity: Misconfigured permissions, viruses, malware
+
+- Improper privilege escalation (excessive access): Misconfigured local/group policy settings, misconfigured permissions
+
+- Applications won't load: Misconfigured services, misconfigured anti-malware, misconfigured local/group policy settings, misconfigured permissions, zombie/orphan process. 
+
+- Cannot access network shares: Misconfigured services, misconfigured anti-malware, misconfigured local/group policy settings, misconfigured permissions, misconfigured data loss prevention tools, misconfigured intrusion detection systems. 
+
+- Unable to open files: Misconfigured services, misconfigured anti-malware, misconfigured local/group policy settings, misconfigured permissions, misconfigured data loss prevention tools, misconfigured intrusion detection systems. 
+
+# Troubleshooting Tools and Their Uses 
+Knowing when to use the tools at your disposal is one of the most useful skills you can develop. There are so many tools, built in and third party, that it can be challenging to know when to use what. Of course, the available tools vary depending on whether you're using Linux or Windows servers (or both). 
+
+Using troubleshooting tools"
+
+- Port scanners: Ensure firewalls and services are configured correctly
+
+- Packet sniffers: Ensure firewalls are configured correctly 
+
+- Telnet clients: Ensure firewalls and services are configured correctly
+
+- Anti-malware: Ensure servers are free of malware
+
+- Antivirus: Ensure servers are free of viruses
+
+- File integrity (checksums, monitoring, detection, enforcement): Ensure files have not changed unexpectedly
+
+- User access controls (SELinux, User Account Control (UAC)): Ensure proper privilege escalation, ensure file access 
+
+- Service management tools (systemctl, Service console): Ensure service configuration, manage rogue processes and services
+
+- Group Policy console, gpresult: Ensure local/group policies are configured correctly  
+
