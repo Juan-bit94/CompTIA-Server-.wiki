@@ -116,3 +116,50 @@ One fundamental way of managing data security is to ensure that system access is
 Example: Your organization is concerned about data leaving the premises on USB flash drives. To mitigate this concern, USB ports on the servers are disabled in the BIOS settings. You configure a BIOS password to stop potential data thieves from re-enabling the USB ports in the BIOS and then copying data to USB flash drives. 
 
 During the boot process, the BIOS configurations are enabled. The next phase in the start process is launching a boot loader to manage the actual startup of the installed OS. The boot loader contains many settings that impact security and data access. Sysadmins configure passwords to prevent unauthorized users from making changes to OS startup settings that might expose data to access. 
+
+# Manage Data Security 
+There are many risks to your server and its content. It is useful to categorize those risks and then to list possible mitigation strategies. 
+
+Sometimes it is thought that risks to data can be eliminated. That's not really true. Rather, risks are mitigated. Mitigation is an effort to reduce the severity of a data loss event. Here are several kinds of risks along with possible mitigation techniques. 
+
+- Hardware failure: Log analysis (SIEM), redundancy 
+
+- Malware: Data monitoring, log analysis (SIEM)
+
+- Data corruption; Data monitoring, backups
+
+- Insider threats: Log analysis (SIEM), two person integrity, separation of roles, role rotation, regulatory constraints. 
+
+- Data Loss Prevention (DLP): Data monitoring, two person integrity, regulatory constraints, data retention. 
+
+- Unwanted duplication (theft): Log analysis (SIEM), data monitoring, two person integrity, regulatory constraints, data retention. 
+
+- Unwanted publication (theft): Log analysis (SIEM), data monitoring, two person integrity, regulatory constraints, data retention. 
+
+- Unwanted access (backdoor, social engineering): Log analysis (SIEM), two person integrity.
+
+- Breach: Log analysis (SIEM), data monitoring, regulatory constraints, data retention. 
+
+Notice that several mitigation strategies cover multiple types of risks. That indicates that these strategies are particularly useful to you. For example, log file analysis with a robust SIEM solution is a critical security strategy. It is also common for compliance with industry regulations and legal constraints to be listed. 
+
+Two person integrity methods help to mitigate various threats to data. The method relies on at least two entities to agree to decrypt data (or conduct other activities). This form of mitigation supports role separation. Adding role rotation further strengthens security. By separating roles, perpetrators must work together to have access to vulnerable data. Such collusion is far less likely to be successful.
+
+In some data integrity and confidentiality scenarios, encrypted data can be decrypted by a golden key with the ability to decrypt all data within the environment. Think of this like a master key that can open all physical locks in a building. For additional security, split encryption keys can be put in place that require two encryption key holders to combine keys to decrypt data.  
+
+Industry regulations, including the management of PII and the PCI DSS requirements, may involve some additional research on the part of the security team and the legal department. Government regulations may also impact your mitigation strategies. The Untied Sates federal government may have additional regulations and constraints that govern your particular industry. 
+
+Note: CSPs often certify their services as PCI compliant. This certification is a useful fact when choosing a cloud solution. It makes management easier because the CSP handles this compliance for you. 
+
+One of the biggest concerns for security incidents is the exposure for PII. Identity theft is a common cybercrime and when a company's systems are exploited, PII is one of the primary targets. The information could be that of employees or customers(or both). The NIST includes the following data as part of or associated with PII:
+
+- National identification number (Social Security)
+
+- Bank account numbers
+
+- Passport number
+
+- Driver's license number 
+
+- Name and so on. 
+
+Accidental disclosure of this information may constitute a crime or breach of contract. 
