@@ -37,3 +37,33 @@ System state backups duplicate the essential OS configurations. These configurat
 File-level backups protect user data, application configuration files, and more. They are often scheduled much more frequently than system-state backups, because regular data changes often and system configurations change less often. 
 
 # Backup Frequency 
+The frequency of backup jobs, and the type of jobs run during a given backup event, varies based on several criteria. The first question is, "How much data is your organization willing to lose?" The initial response  should be done. That's not very realistic, however, as CDP backups are costly. A balance is found between cost, the time needed for a backup, and the time required for a restoral. 
+
+- Full backup type: Slow backup, fast restore
+
+- Full + Incremental backup type: Fast backup, slow restore (compared to Full + Differential)
+
+- Full + Differential backup type: Slow backup, fast restore (compared to Full + Incremental) 
+
+Note: The terms fast and slow in this discussion are relative. The actual speeds vary by the amount of data, the backup media type and related hardware, and the server storage hardware's performance. 
+
+Examples of Backup Schemes
+
+- Option1: Saturday night--Full, Sunday-Friday--Incrementals 
+
+- Option2: Saturday night--Full, Sunday-Friday--Differentials 
+
+An organization chooses Option 1 for its file servers if it does not anticipate the need to do many restorals, because of reliable hardware, and access to the data stored on the file servers is not mission critical. The organization values fast backups. 
+
+An organization chooses Option 2 for its file servers if it values fast restorals over fast backup jobs because the data on the file servers is mission critical 
+
+Common Incremental examples:
+
+- Full backup is done at the first of the month. 
+
+- Incremental to the previous Friday done each weekday--catches all files changed since that Friday. Wednesday's tape has changed files since the previous Friday. 
+
+- Incremental to the first of the month is done on each Friday. Catches changes since the first of the month--all changes made during the month to that Friday. 
+
+# Backup Media Types 
+Backup jobs can be written to tape cartridges. Tapes often have a good cost to capacity ratio, have excellent long term archive ability, and are easy to move and store. 
