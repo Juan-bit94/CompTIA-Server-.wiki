@@ -120,4 +120,83 @@ In the case of an actual incident, you may recover data back to its original loc
 
 You may wish to restore data to the original production server without overwriting the existing data on that server. One of the reasons for this type of restoral is that you need to compare the backed up versions of the files against those currently residing on the production server (side by side). 
 
-In the restore program, specify a alternate location path to define where to restore the data. This is a great option when testing to ensure that the backup jobs are working as intended and that you know the recovery procedure. In a test scenario, the production server is still up and in use, so you need to restore data to another location. VMs are often great targets for alternate location restorals for testing. 
+In the restore program, specify a alternate location path to define where to restore the data. This is a great option when testing to ensure that the backup jobs are working as intended and that you know the recovery procedure. In a test scenario, the production server is still up and in use, so you need to restore data to another location. VMs are often great targets for alternate location restorals for testing.
+
+# Manage High Availability 
+Availability is a critical aspect of the sysadmin's job. Many systems rely on various high availability practices to ensure their services are accessible. Server clusters and NIC teaming are two examples of such practices. Both approaches provide redundancy as a way of guaranteeing availability. Server clusters consist of at least two servers, allowing services to continue even if one device fails. NIC teaming associates network adapters together, providing redundancy and aggregated bandwidth.  
+
+# High Availability 
+High availability keeps services accessible to users in the event of hardware failures, OS or application issues, or network outages. Availability is measured by a common system. This section covers server clusters and NIC teaming.
+
+Availability is often measured as the percentage of uptime expected per year. Almost always, this measurement begins with two nines or 99% uptime. Often SLA will expect five nines or 99.999% uptime.  
+
+# Server Clusters
+Server clusters are a group of two or more integrated servers and often use the same data storage source. Each cluster member is referred to as a "node" and all of the nodes are all configured the same way. Each node does the same tasks as the other nodes. Each server is an independent device within the cluster. A cluster of servers is treated as a single entity by clients, and their network identity is a single IP address. 
+
+The purpose behind server clusters is to provide high availability of services and data, scalability and load balancing. 
+
+Consider the following example: You have a web site hosting critical customer data. A BIA determined that if the website becomes unavailable, there will be severe consequences for the organization. As the sysadmin, you decide to create a two node cluster of web servers. The two servers each host duplicate copies of the files that make up the web site. If one server fails, the other server is configured to automatically and immediately take over. Since both nodes share the same IP address, there is no interruption or reconfiguration necessary. Also, if you need to take the servers down for maintenance, you can do so one at a time, allowing the site to remain available during patching or upgrade procedures. 
+
+Note: Failover clusters are different from load balancing clusters. Load balancing distributes the workload across functioning servers. Failover clusters provide fault tolerance. The two cluster mechanisms are not necessarily mixed. 
+
+The goal of server clusters is high availability. The cluster nodes are redundant servers, ensuring the server services are always available. But what about the connection between the cluster and the client computers? You must also consider the connection between the cluster servers and their data source. The cluster implementation must include redundancy in these areas. 
+
+For network redundancy, the two cluster nodes must be able to communicate with each other. This communication occurs over an IP network connection. 
+
+In older clustering schemes, multiple network connections were configured directly between the nodes as a dedicated heartbeat network connection. The purpose of these two connections was to carry the cluster heartbeat and other cluster specific traffic while avoiding a single point of failure. With modern failover clusters, Microsoft now recommends using the production network as the heartbeat and cluster communication path. 
+
+The heartbeat's primary purpose is to confirm the status of the other nodes(s) in the cluster. It is a signal passed back and forth between the nodes that confirms to each node that the other node is still up and running. If one node does not receive a heartbeat signal from the other within a specified period, it assumes the other node has failed and acts accordingly. 
+
+Note: While the heartbeat does not actually use IP ping packets, it may be useful to think of the heartbeat signal like a continuous ping that ensures network communications. 
+
+# Types of Server Clusters 
+There are many server cluster variations. Common differences include the number of participating nodes, whether or not a node is active during normal operations, and how a cluster determines normal activities. 
+
+There are two configuration types for clusters: active-active and active-passive. 
+
+Active-active clusters use a load balancer device to distribute server requests between the nodes. This design provides high availability and also increases performance. The load balancer distributes the workload among the cluster nodes. 
+
+Active-passive clusters provide only high availability and not load balancing. All requests go to the active server. If that node fails, however, the requests go to the second server. As an administrator, you configure the cluster as active-active or active-passive depending on the design and requirements. 
+
+When you research server clustering, you frequently hear the terms failover and failback. Failover refers to the failure of the active service provider node and passive node's taking over of its responsibilities. At that point, the server that was the passive node becomes the active node. It services clients and handles the cluster's duties. Once the original active node returns to service, you may set it to act as the new passive node, or you may shift the services back to it, causing it to take back its active node role and relegating the formerly passive server to its original role. The term failback refers to the service returning to the original active node. 
+
+# Patching Failover Clusters 
+Patching clusters is a far more complicated process than patching standalone servers. Because the cluster exists to provide continuous service (high availability), administrators must be cautious not to bring down the entire cluster during the patching process. Consider resource issues. 
+
+The process to patch cluster nodes is to bring down one node at a time for patching (and the subsequent reboot) and then return it to service. This process is accomplished for each cluster member, never bringing down all of the nodes simultaneously. It is not usually realistic to manage this process manually. Services such as Microsoft SCCM and Microsoft Cluster Aware Updating can automate the process. 
+
+Note: To add to the complexity of cluster management in general, and patching specifically, consider the following scenario: you have a failover cluster consisting of two physical servers configured as active-passive. Each server hosts a failover cluster consisting of two VMs. In other words, the two physical host servers are configured in a cluster to ensure high availability for the VMs that they are hosting. In turn, those VMs are configured in a cluster to ensure high availability for the services hosted on the VMs. Managing this structure gets complex in a hurry. 
+
+# Fault Tolerance 
+Redundancy may occur in many areas. With failover clustering, the entire server and its services are redundant. Component redundancy is within the server or network. For example, a single server may have multiple NICs or multiple power supplies. 
+
+Server redundancy may be automated, as in failover clusters, manual. Manual redundancy means that your organization maintains a separate server, configured identically to an essential server, that remains offline. It is brought online immediately should the primary fail. In this case, it is very similar to an active-passive failover cluster, but without the actual failover management software. 
+
+Note: Server-level redundancy is a much more cost-effective proposition with VMs. Because the VM does not contain dedicated hardware, it is really just consuming HDD space, and nothing else, until it is needed. 
+
+Component redundancy refers to server hardware. As noted earlier n the book, many servers ship with redundant components, including power supplies and NICs. It is also important to have replacement components available on hand for server components. 
+
+# Load Balancing 
+In many cases, servers hosting popular services would be overwhelmed by demand. Web servers, for example, might have hundreds or thousands of connections at any given time. A single server would not be able to handle that many connections. Load balancers do precisely what their name suggests: they balance inbound client connections across two or more servers. 
+
+Load balancers may be hardware or software driven. 
+
+- Hardware load balancer: network appliance that distributes a workload across servers. It resides between the client computers and the servers. 
+
+- Software load balancer: installed directly on the servers. 
+
+There are many scheduling types of load balancers. Three of them are round robin, most recently used, and weighted scheduling. 
+
+- Round robin type: Assigns connections in order
+
+- Most recently used (MRU): Attempts to use existing machines for the workload but can spin up new VMs if needed. 
+
+- Weighted scheduling: Used when the server's hardware capabilities vary, allocating more connections to the more powerful servers. 
+
+# NIC Teaming 
+One of the common single points of failure in a server is the NIC. Also, the NIC may be overwhelmed by the amount of traffic flowing in and out of the server. NIC teaming combines two or more NICs into a single virtual NIC with a single IP address configuration. The virtual NIC aggregates the bandwidth of the physical NICs, allowing a lot more traffic through the connection. When one NICs continue functioning, eliminating the NIC as a single point of failure. NIC teaming provides both failover capabilities and link aggregation. 
+
+Red Hat Linux Enterprise 6, 7, and 8 and Windows Server 2016 have NIC teaming capabilities built in. Before these OSs provided the functionality, proprietary software form the NIC vendors provided teaming. 
+
+Note: The switch the NICs are connected to must also be configured for NIC teaming. Not all switches support NIC teaming. Microsoft Windows Server 2016 supports up to 32 NICs in a single team. 
+
