@@ -215,3 +215,74 @@ Cloud sites contain the necessary office space, without the essential equipment 
 Whether your DR site is hot, warm, or cold, it is important to consider the importance of geographically dispersed locations. If the DR site is far enough from the primary site, then large scale natural disasters, or regional conflicts should not affect it. There are legal requirements for different countries, data replication time, and onsite staff. 
 
 Many organizations now look to the cloud as a replacement for traditional hot, warm, or cold sites. CSPs offer DRaaS options. It's relatively easy to replicate a VM configuration from your onsite data center to the cloud. CSPs have their own geographically dispersed locations, redundancy, and disaster recovery capabilities. A cloud based DR solution may meet the needs of many smaller organizations that couldn't normally consider a traditional multi-site solution. 
+
+# Data Replication 
+Replication is copying data to another server or another site to retain business continuity, maintain scalability, or keep data near to users. Replication may occur on several scales, from server to server to site to site. 
+
+Example 1: A virtualization server replicates its VMs to a second virtualization server. If the primary virtualization server fails, the second takes over with fully up to date VMs. In this case, both virtualization servers exist at the same site, and the goal is high availability for the VMs. 
+
+Example 2: A virtualization server replicates its VMs to a second virtualization server. If the primary virtualization server fails, the second takes over with fully up to date VMs. In this case, both virtualization servers exist at different sites, and the goal is high availability for the VMs. 
+
+Example 3: Server replicate their stored data to other servers, in either the same site or a remote site. This structure ensures current copies of the data and keeps a copy of the data "near" the users. AD Domain Controller, for example, replicate user and computer account data among each other. 
+
+The primary system replicates data changed data blocks continually. Constant replication is also referred to as "continuous replication". The replication process occurs in the background, permitting users to access the data without interruption. Constant replication is different than regular backups, where files must be closed to be duplicated. 
+
+Periodic replication: Replication of changed data between the primary and the destination device occurs based on a preconfigured schedule, such as every 30 minutes. 
+
+# Asynchronous Versus Synchronous Replication 
+These two replication types vary by how they confirm to the client machine or replication control, that the replication process was successful. 
+
+With asynchronous replication, data is sent to the primary storage (a database, for example). Confirmation that the data was written is sent to the client machine. The data is then replicated to the second database server, and it responds to the first database server with a confirmation. A problem arises if the primary server fails. The secondary may not actually have the replicated data, but the client computer believes that it does. The data is then lost. 
+
+With synchronous replication, the client machine is not informed that the transaction was successful until both servers have a copy of the data. 
+
+Application consistent replication (or backup) can see data on the HDD, like other replication methods. However, it can also see application data stored in RAM and pending I/O operations. This backup process is ore comprehensive, resulting in a quicker restore process.  
+
+File locking occurs when multiple copies of a file exist, and one of those copies is opened for editing. When that happens the other copies are locked and unchangeable. The goal is to avoid a situation where a user in one location modifies a file at the same time that a user in another location modifies a copy of that file. In that situation, there will be three copies of the file: the original, unmodified copy, the copy edited by the first user, and the copy modified by the second user. This situation is untenable. File locking mitigates this by denying the second user the ability to modify the file until the first user has committed the changes. 
+
+When working with databases, you must recognize the difference between mirroring and replication. Mirroring is a complete duplicate of the database on a different server (probably at a different site). The mirrored copy acts as an immediate failover data source. The main focus of mirroring is database availability. 
+
+Replication is concerned with data availability. Data and database objects replicate to different databases to ensure the data is near the users who will consume it. This replication provides greater efficiency. 
+
+# BiDi Replication 
+Some replication services use a multi-master structure, where two or more servers replicate data between them. Bidirectional replication updates information in either direction. 
+
+Because changes are made at multiple servers, client computers do not have to maintain expensive WAN connections to update or access information. 
+
+In other replication infrastructures a single master server maintains the definitive copy of the data, and it replicates that data to secondary servers. 
+
+Replication takes many forms. It is frequently configured in conjunction with backups to ensure service and data availability. There are many replication technologies, and they vary by application and by application requirements. Replication should be a part of your organization's overall DRP. 
+
+# Data Recovery 
+There are distinct phases of disaster recovery planning. Organizations can adjust these phases as needed, but in general, all companies will need to address the following concerns:
+
+1. Audit all IT resources, on premises, cloud, public, and private.
+
+2. Identify mission critical services, data, and vendors.
+
+3. Define responsibilities and assign them to specific roles. 
+
+4. Define achievable recovery goals.
+
+5. Manage remote data storage and remote sites. 
+
+6. Test the components of the DRP. 
+
+The DRP should include realistic RTO and RPO targets, as well as backup and restore goals. A DRP is just that: a plan. It needs to be reviewed and tested periodically to ensure that it works as expected. Testing is the only way to be sure that the plan covers all aspects of the business.
+
+# Disaster Recovery Testing 
+One key consideration is how often the DRP should be tested (at least annually). Testing needs to have clear and measurable goals. Next, roles and responsibilities are carefully defined. Finally, a debriefing process is used to apply what was learned from the test. All of these test components should be standardized and documented for clarity and consistency. 
+
+# Testing Types
+
+- Paper test
+
+- Walk through
+
+- Tabletop/Simulated failover
+
+- Parallel recovery using a non-production test environment
+
+- Live failover (cutover)
+
+- Sandbox 
