@@ -200,3 +200,18 @@ Red Hat Linux Enterprise 6, 7, and 8 and Windows Server 2016 have NIC teaming ca
 
 Note: The switch the NICs are connected to must also be configured for NIC teaming. Not all switches support NIC teaming. Microsoft Windows Server 2016 supports up to 32 NICs in a single team. 
 
+# Manage Disaster Recovery 
+Most organizations have a DRPs in place. The plans address the balance between mitigation cost and the cost of lost assets/time/resources. Disaster recovery planning includes alternates sites where business functions can be transferred. DRPs must be tested regularly. 
+
+# Sites 
+One aspect of disaster recovery is the management of the physical business sites. If there is a major catastrophe that damages the organization's primary business, a second location may be designated to take over operations. The key to defining this secondary site is based on how quickly the site can return the business to normal operations. 
+
+Hot sites are designed for an immediate takeover of operations in the event of a disaster. They have all the equipment necessary for the business such as servers, workstations, network devices, office furniture, ect. Hot sites are costly and data is replicated to the hot site regularly to ensure that it has up to date content. 
+
+Warm sites contain the necessary space for your data center and business offices and some of the required computer and network hardware. Some equipment needs to be brought in, and some configuration needs to occur. Data has to be migrated to the warm site. Less expensive upfront than a hot site, but it also requires more time to get the business up and running. 
+
+Cloud sites contain the necessary office space, without the essential equipment such as workstations, servers, network devices, and office furniture. Data has to be migrated to the cold site. A cold site is basically just the building, and the rest of the equipment must be brought in before the site can take over operations. Power, HVAC, and physical space are all that are provided. 
+
+Whether your DR site is hot, warm, or cold, it is important to consider the importance of geographically dispersed locations. If the DR site is far enough from the primary site, then large scale natural disasters, or regional conflicts should not affect it. There are legal requirements for different countries, data replication time, and onsite staff. 
+
+Many organizations now look to the cloud as a replacement for traditional hot, warm, or cold sites. CSPs offer DRaaS options. It's relatively easy to replicate a VM configuration from your onsite data center to the cloud. CSPs have their own geographically dispersed locations, redundancy, and disaster recovery capabilities. A cloud based DR solution may meet the needs of many smaller organizations that couldn't normally consider a traditional multi-site solution. 
