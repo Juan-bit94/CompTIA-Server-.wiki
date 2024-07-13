@@ -22,3 +22,5 @@
 10 (Managing Data Security) 
 
 11 (Managing Service and Data Availability) 
+
+12 (Decommissioning Servers) 
