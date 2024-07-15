@@ -29,3 +29,53 @@ Don't forget the importance of notifying users regarding the status of the servi
 
 Document the decommissioning process itself. Again, it's likely that your change management process accounts for and provides the decommissioning documentation. The organization's overall documentation must also be updated. For example, amend the IT service catalog to acknowledge that the server is no longer available. Management software, such as AD, SCCM, and centralized log file services, also needs to be updated. 
 
+For example, your organization uses centralized Windows Server log files through Event Viewer. Over a year, you decommission five servers. It would be disruptive to have continual alert messages logged for the apparently missing servers. 
+
+The documentation process includes inventory management procedures. Most IT resources have an asset management tag that is used to track the server throughout its lifecycle. The asset is marked as decommissioned at the end of the process. 
+
+Note: on many servers, you can place asset tag numbers in the system BIOS. 
+
+A decommissioning process should be integrated into company policies and procedures. Milestones such as service migration, end-user notification, documentation updates, and support procedure updates are clearly outlined in such a document. 
+
+There are many methods to ensure that a service is no longer accessed on a server scheduled for decommissioning. One of the easiest approaches is to examine the log files for connections created to the server and what resources are consumed. Packet sniffing utilities such as Nmap or tcpdump, also help identify network connection attempts addressed to the server. You can query service owners and service consumers to discover whether they connect to the server. 
+
+# Media Destruction 
+Data stored on HDDs (and other forms of permanent storage media) represents a major security risk during the decommissioning process. If the data is not effectively removed and the drive ends up in the hands of unauthorized persons, confidential company information may be exposed. This is a common and a very serious concern. 
+
+The process of properly disposing of HDDs and the data stored on them is sanitization. HDDs may be logically wiped by using software processes, such as reformatting or zeroing. These processes are not particularly effective. Those with the knowledge and computer forensics tools at their disposal can recover a lot of data from a drive that's been overwritten. 
+
+Note: Recall that deleting a file does not remove it from the drive: it merely marks the file's location as available for future writes if needed. 
+
+The physical destruction of drives is a more reliable approach to protecting your organization's stored data. 
+
+- Degaussing: Magnetically destroys stored data, highly reliable
+
+- Shredding: Physically destroys the drive, reliable 
+
+- Crushing/drilling: Physically damages the drive, somewhat reliable
+
+- Incineration: Physically destroys the drive, highly reliable 
+
+It is worth noting that for the risk of data exposure to be adequately mitigated, the drives must be secured during transport to any destruction or disposal facilities. 
+
+As you observed during the backup/restore portion of the course, backup media must be carefully managed, rotated, and secured. The backup media is governed by a retention policy that defines how long backup jobs must be maintained and how that content is secured. Industry regulation and legal requirements inform this retention policy. 
+
+# Cable Remediation 
+Another aspect of decommissioning is removing necessary network and power cables. These resources can be recycled. In addition, removing them helps to ensure that proper cabling is in use and physical security is maintained. 
+
+Cable management was discussed earlier in the course. During the decommissioning process, however, there are additional network media considerations. One concern is abandoned network cable that was not removed by previous tenants of the space that your organization is leasing. This cable leads to confusing about what media is yours and what was left behind by another organization. Using abandoned media leads to issues with reliability, security, and network performance. 
+
+Cable remediation does not just cover the removal of existing media. It also ensures that cabling is properly routed near electronics, HVAC, and sprinkler systems that also exist in the ceiling. These requirements may be defined in building codes that your organization is required to satisfy. In addition, many fire codes require plenum cable to protect people from toxic gasses during a fire. 
+
+Server rooms have unique power requirements compared to most other parts of the facility. Data centers have even more concerns. Power must be clean (a very steady current). Often, for reliability, your organization will have two electrical circuits for the server room. A certified professional electrician should perform all electrical installations and upgrades.  
+
+# Electronics Recycling and Repurposing 
+So once your server is out of completely out of your network, what do you physically do with it?
+
+One way to dispose of older hardware resources is by repurposing them elsewhere in your organization. 
+
+- Server: Location for testing disaster restoral procedures, training center devices, updates-testing box, print server for a small branch office location
+
+- Laptop: Crash cart computer
+
+- Network devices: Training center devices. 
